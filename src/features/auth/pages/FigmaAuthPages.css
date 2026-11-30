@@ -36,6 +36,7 @@
   position: relative;
   z-index: 1;
   width: min(100%, 490px);
+  margin-inline-start: clamp(40px, 8.5vw, 144px);
 }
 
 .auth-page .auth-card.auth-page__card {
@@ -375,6 +376,10 @@
     justify-content: center;
     padding: 24px 18px;
     background-position: 42% center;
+  }
+
+  .auth-page__stage {
+    margin-inline-start: 0;
   }
 
   .auth-page .auth-card.auth-page__card {
