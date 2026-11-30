@@ -1,38 +1,134 @@
-import { FormEvent, useState } from 'react'
-import type { CSSProperties } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
-import PasswordInput from '../components/PasswordInput'
-import vesselImage from '../../../assets/login-error-vessel.png'
-import './FigmaAuthPages.css'
+import { useState, type FormEvent } from 'react'
+import { Link, useLocation } from 'react-router-dom'
+import { AuthAlert, AuthButton, AuthInput, PasswordInput } from '../components'
+import AuthPageShell from './AuthPageShell'
+import { isCapsLockActive, isValidEmail, waitBrief } from './authPageUtils'
+
+type LoginLocationState = {
+  notice?: string
+  email?: string
+}
 
 function LoginPage() {
-  const navigate = useNavigate()
-  const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
+  const location = useLocation()
+  const locationState = location.state as LoginLocationState | null
 
-  const handleSubmit = (event: FormEvent) => {
+  const [email, setEmail] = useState(locationState?.email ?? '')
+  const [password, setPassword] = useState('')
+  const [capsLockOn, setCapsLockOn] = useState(false)
+  const [hasError, setHasError] = useState(false)
+  const [errorMessage, setErrorMessage] = useState('')
+  const [successMessage, setSuccessMessage] = useState(locationState?.notice ?? '')
+  const [isSubmitting, setIsSubmitting] = useState(false)
+
+  const handleEmailChange = (value: string) => {
+    setEmail(value)
+    if (hasError) {
+      setHasError(false)
+      setErrorMessage('')
+    }
+    if (successMessage) {
+      setSuccessMessage('')
+    }
+  }
+
+  const handlePasswordChange = (value: string) => {
+    setPassword(value)
+    if (hasError) {
+      setHasError(false)
+      setErrorMessage('')
+    }
+    if (successMessage) {
+      setSuccessMessage('')
+    }
+  }
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    navigate(email && password ? '/dashboard' : '/login-error')
+    const trimmedEmail = email.trim()
+
+    if (!isValidEmail(trimmedEmail) || password.length < 6) {
+      setHasError(true)
+      setSuccessMessage('')
+      setErrorMessage('البريد الإلكتروني أو كلمة المرور غير صحيحة')
+      return
+    }
+
+    setIsSubmitting(true)
+    setHasError(false)
+    setErrorMessage('')
+
+    try {
+      await waitBrief(450)
+      setSuccessMessage('تم التحقق من بيانات الدخول بنجاح')
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   return (
-    <main className="figma-auth" dir="rtl" style={{ '--auth-hero': `url(${vesselImage})` } as CSSProperties}>
-      <section className="figma-auth__card figma-auth__card--login" aria-label="تسجيل الدخول">
-        <h1>تسجيل الدخول</h1>
-        <form className="figma-auth__form" onSubmit={handleSubmit}>
-          <label>
-            <span>البريد الإلكترونى</span>
-            <input type="email" placeholder="البريد الإلكترونى" value={email} onChange={(event) => setEmail(event.target.value)} aria-label="البريد الإلكترونى" />
-          </label>
-          <label>
-            <span>كلمة المرور</span>
-            <PasswordInput label="" placeholder="كلمة المرور" value={password} onChange={(event) => setPassword(event.target.value)} aria-label="كلمة المرور" />
-          </label>
-          <Link className="figma-auth__forgot" to="/forgot-password">هل نسيت كلمة المرور؟</Link>
-          <button className="figma-auth__primary" type="submit">الدخول</button>
-        </form>
-      </section>
-    </main>
+    <AuthPageShell
+      title="تسجيل الدخول"
+      loading={isSubmitting}
+      loadingLabel="جاري التحقق من البيانات..."
+    >
+      <form className="auth-page__form" onSubmit={(e) => void handleSubmit(e)} noValidate>
+        <AuthInput
+          type="email"
+          name="email"
+          placeholder="البريد الإلكترونى"
+          aria-label="البريد الإلكترونى"
+          autoComplete="email"
+          autoCapitalize="none"
+          spellCheck={false}
+          value={email}
+          onChange={(event) => handleEmailChange(event.target.value)}
+          aria-invalid={hasError}
+          className={hasError ? 'auth-input--error' : ''}
+          disabled={isSubmitting}
+        />
+
+        <PasswordInput
+          label=""
+          name="password"
+          placeholder="كلمة المرور"
+          aria-label="كلمة المرور"
+          autoComplete="current-password"
+          value={password}
+          onChange={(event) => handlePasswordChange(event.target.value)}
+          onKeyUp={(event) => setCapsLockOn(isCapsLockActive(event))}
+          onKeyDown={(event) => setCapsLockOn(isCapsLockActive(event))}
+          containerClassName={hasError ? 'auth-field--has-error' : ''}
+          disabled={isSubmitting}
+        />
+
+        <div className="auth-page__meta-row">
+          <Link className="auth-page__link" to="/forgot-password">
+            هل نسيت كلمة المرور؟
+          </Link>
+          {capsLockOn && (
+            <span className="auth-page__caps-badge" role="status">
+              Caps Lock مفعّل
+            </span>
+          )}
+        </div>
+
+        {errorMessage && <AuthAlert type="error">{errorMessage}</AuthAlert>}
+        {successMessage && !errorMessage && (
+          <AuthAlert type="success">{successMessage}</AuthAlert>
+        )}
+
+        <div className="auth-page__actions">
+          <AuthButton
+            type="submit"
+            variant="primary"
+            loading={isSubmitting}
+          >
+            الدخول
+          </AuthButton>
+        </div>
+      </form>
+    </AuthPageShell>
   )
 }
 

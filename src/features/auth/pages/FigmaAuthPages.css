@@ -1,554 +1,405 @@
-.figma-auth {
-  --auth-hero: none;
+.auth-page,
+.auth-page * {
+  box-sizing: border-box;
+}
+
+.auth-page {
   position: relative;
-  min-height: 100vh;
-  height: 100vh;
+  min-height: 100dvh;
   width: 100%;
-  display: flex;
-  align-items: flex-start;
-  justify-content: flex-start;
-  overflow: hidden;
   direction: rtl;
-  background-image: var(--auth-hero);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: clamp(20px, 4vw, 48px) clamp(20px, 5vw, 72px);
+  background-color: #102b4e;
   background-position: center center;
   background-size: cover;
   background-repeat: no-repeat;
-  color: #172b43;
   font-family: 'Cairo', 'Tahoma', sans-serif;
+  overflow-x: hidden;
 }
 
-.figma-auth::before {
-  content: '';
+.auth-page__backdrop {
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgba(0, 0, 0, 0.08), rgba(16, 43, 78, 0.12));
   pointer-events: none;
+  background: linear-gradient(
+    to left,
+    rgba(10, 29, 54, 0.24) 0%,
+    rgba(10, 29, 54, 0.08) 46%,
+    rgba(0, 0, 0, 0.08) 100%
+  );
 }
 
-.figma-auth__card {
+.auth-page__stage {
   position: relative;
   z-index: 1;
-  width: 606px;
-  height: 844px;
-  margin-top: clamp(24px, 7.226vh, 74px);
-  margin-inline-start: clamp(24px, 5.834vw, 84px);
-  padding: 0;
-  border: 0;
-  background: url('../../../assets/login-frame.svg') center / 100% 100% no-repeat;
-  box-shadow: none;
+  width: min(100%, 490px);
 }
 
-.figma-auth__card h1 {
-  position: absolute;
-  margin: 0;
-  color: #0b2240;
-  font-size: 44px;
-  line-height: 1.25;
-  text-align: center;
-  font-weight: 800;
-  direction: rtl;
-}
-
-.figma-auth__form {
+.auth-page .auth-card.auth-page__card {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  max-width: 490px;
+  min-height: min(82dvh, 610px);
   display: flex;
   flex-direction: column;
-  gap: 30px;
+  justify-content: center;
+  padding: clamp(32px, 4.5vw, 52px) clamp(24px, 4vw, 44px);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.36) 0%,
+    rgba(255, 255, 255, 0.22) 100%
+  );
+  backdrop-filter: blur(14px) saturate(125%);
+  -webkit-backdrop-filter: blur(14px) saturate(125%);
+  box-shadow:
+    0 24px 56px rgba(9, 25, 48, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  animation: auth-page-card-in 0.35s ease-out;
 }
 
-.figma-auth__form label {
+@keyframes auth-page-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.auth-page .auth-card__header {
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.auth-page .auth-card__title {
+  margin: 0;
+  color: var(--auth-color-navy, #102b4e);
+  font-size: clamp(1.75rem, 2.8vw, 2.25rem);
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.auth-page .auth-card__description {
+  margin: 14px 0 0;
+  color: #1b2f47;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.85;
+  white-space: pre-line;
+}
+
+.auth-page .auth-card__content {
   display: grid;
-  gap: 8px;
+  gap: 18px;
+}
+
+.auth-page .auth-card__footer {
+  margin-top: 20px;
+  text-align: center;
+}
+
+/* Inputs & RTL Password Eye Alignment (zero-shift between AuthInput & PasswordInput) */
+.auth-page .auth-input {
+  min-height: 54px;
+  padding: 12px 18px;
+  border-radius: 14px;
+  border: 2px solid #102b4e;
+  background: rgba(255, 255, 255, 0.28);
+  color: #102b4e;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.auth-page .auth-input::placeholder {
+  color: rgba(23, 43, 67, 0.65);
+  font-weight: 500;
+}
+
+.auth-page .auth-input:focus {
+  border-color: #2878bd;
+  background: rgba(255, 255, 255, 0.56);
+  box-shadow: 0 0 0 4px rgba(40, 120, 189, 0.18);
+}
+
+.auth-page .password-input .password-input__control {
+  padding-inline-start: 18px;
+  padding-inline-end: 50px;
+}
+
+.auth-page .password-input__toggle {
+  inset-inline-start: auto;
+  inset-inline-end: 10px;
+  width: 34px;
+  height: 34px;
+  color: #102b4e;
+}
+
+.auth-page .password-input__toggle:hover:not(:disabled) {
+  color: #2878bd;
+  background-color: rgba(40, 120, 189, 0.12);
+}
+
+.auth-page .auth-input--error,
+.auth-page .auth-input[aria-invalid='true'],
+.auth-page .password-input--error .password-input__control,
+.auth-page .auth-field--has-error .password-input__control {
+  border-color: #d92d20;
+  background: rgba(254, 243, 242, 0.34);
+}
+
+.auth-page .auth-input--error:focus,
+.auth-page .auth-input[aria-invalid='true']:focus,
+.auth-page .password-input--error .password-input__control:focus,
+.auth-page .auth-field--has-error .password-input__control:focus {
+  border-color: #d92d20;
+  background: rgba(254, 243, 242, 0.52);
+  box-shadow: 0 0 0 4px rgba(217, 45, 32, 0.16);
+}
+
+/* Forms, Links, Alerts, & Actions */
+.auth-page__form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
   width: 100%;
+}
+
+.auth-page__meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: -8px;
+  min-height: 24px;
+}
+
+.auth-page__link {
   color: #172b43;
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 0.16s ease;
+}
+
+.auth-page__link:hover,
+.auth-page__link:focus-visible {
+  color: #1f639f;
+  text-decoration: underline;
+  outline: none;
+}
+
+.auth-page__caps-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgba(255, 250, 235, 0.9);
+  border: 1px solid #fedf89;
+  color: #93370d;
+  font-size: 0.74rem;
   font-weight: 700;
 }
 
-.figma-auth__form label span {
-  padding-inline-end: 8px;
-  font-size: 16px;
-  opacity: 0.72;
+.auth-page__actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  margin-top: 12px;
+  flex-wrap: wrap;
 }
 
-.figma-auth__form input,
-.figma-auth__card--narrow .figma-auth__form input {
-  height: 88px;
-  width: 100%;
-  border: 2px solid #102b4e;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.5);
-  padding: 18px 28px;
-  direction: rtl;
+.auth-page .auth-button {
+  min-width: 138px;
+  min-height: 48px;
+  padding: 10px 28px;
+  border-radius: 10px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(40, 120, 189, 0.28);
+}
+
+.auth-page .auth-button--primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px rgba(31, 99, 159, 0.36);
+}
+
+.auth-page .auth-button--secondary {
+  box-shadow: 0 6px 16px rgba(16, 43, 78, 0.12);
+}
+
+.auth-page .auth-alert {
+  border-radius: 11px;
+  padding: 10px 14px;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+/* Message & Masked Email */
+.auth-page__message-block {
+  margin: 0;
+  text-align: center;
+  font-size: 1.05rem;
+  font-weight: 700;
   color: #172b43;
-  font-family: inherit;
-  font-size: 32px;
-  outline: none;
-  text-align: right;
+  line-height: 1.95;
 }
 
-.figma-auth__form input::placeholder {
-  color: rgba(0, 0, 0, 0.5);
-  opacity: 1;
-  font-weight: 400;
-}
-
-.figma-auth__form input:focus {
-  border-color: #2878bd;
-  box-shadow: 0 0 0 4px rgba(40, 120, 189, 0.12);
-}
-
-.figma-auth__input--error {
-  border-color: #ff1f25 !important;
-}
-
-.figma-auth__forgot,
-.figma-auth__error,
-.figma-auth__subtitle,
-.figma-auth__question {
-  color: rgba(0, 0, 0, 0.68);
+.auth-page__masked-email {
+  display: inline-block;
+  direction: ltr;
+  unicode-bidi: isolate;
   font-weight: 800;
+  color: #102b4e;
+  padding: 2px 10px;
+  margin: 4px 0;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.38);
+  border: 1px solid rgba(16, 43, 78, 0.16);
 }
 
-.figma-auth__forgot {
-  align-self: flex-start;
-  margin-top: -12px;
-  color: rgba(0, 0, 0, 0.7);
-  font-size: 18px;
+.auth-page__subaction {
+  display: flex;
+  justify-content: center;
+  margin-top: 2px;
+}
+
+.auth-page__text-btn {
+  background: transparent;
+  border: 0;
+  padding: 4px 8px;
+  color: #102b4e;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: color 0.16s ease, opacity 0.16s ease;
+}
+
+.auth-page__text-btn:hover:not(:disabled) {
+  color: #1f639f;
+}
+
+.auth-page__text-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
   text-decoration: none;
 }
 
-.figma-auth__error {
-  color: #e44444;
-  margin: -14px 0 0;
-  font-size: 18px;
-  text-align: right;
+/* Password Strength Meter */
+.auth-page__strength {
+  display: grid;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.34);
+  border: 1px solid rgba(255, 255, 255, 0.48);
 }
 
-.figma-auth__subtitle {
-  margin: -22px 0 56px;
-  font-size: 23px;
-  line-height: 1.8;
-  text-align: center;
-}
-
-.figma-auth__question {
-  margin: 36px 0 70px;
-  color: rgba(0, 0, 0, 0.72);
-  font-size: 32px;
-  line-height: 1.45;
-  text-align: center;
-}
-
-.figma-auth__actions {
+.auth-page__strength-head {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  gap: 24px;
-  margin-top: 12px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #172b43;
 }
 
-.figma-auth__primary {
-  min-width: 162px;
-  height: 80px;
-  border: 0;
-  border-radius: 12px;
-  background: #2b6cb0;
-  color: #fff;
-  font-family: inherit;
-  font-size: 32px;
-  font-weight: 500;
-  cursor: pointer;
-}
-
-.figma-auth__primary:hover {
-  background: #225d9b;
-}
-
-.figma-auth__toast {
-  position: absolute;
-  z-index: 3;
-  inset-inline-end: 573px;
-  top: 479px;
-  width: 390px;
-  min-height: 116px;
+.auth-page__strength-bars {
   display: grid;
-  grid-template-columns: 24px 1fr 18px;
-  gap: 16px;
-  align-items: start;
-  padding: 20px;
-  border: 1px solid #48c1b5;
-  border-radius: 12px;
-  background: #f6fff9;
-  box-shadow: 0 4px 16px rgba(16, 11, 39, 0.08);
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
 }
 
-.figma-auth__toast-icon {
-  width: 24px;
-  height: 24px;
-  display: grid;
-  place-items: center;
-  border-radius: 6px;
-  background: #48c1b5;
-  color: #fff;
+.auth-page__strength-bar {
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(16, 43, 78, 0.14);
+  transition: background-color 0.2s ease;
 }
 
-.figma-auth__toast div {
-  display: grid;
-  gap: 4px;
-  direction: ltr;
-  color: #27303a;
+.auth-page__strength-bar--weak {
+  background: #d92d20;
 }
 
-.figma-auth__toast div strong {
-  font-family: 'Poppins', sans-serif;
-  text-transform: capitalize;
+.auth-page__strength-bar--fair {
+  background: #dc6803;
 }
 
-.figma-auth__toast div span {
-  direction: rtl;
-  color: #2f3f53;
-  font-weight: 800;
-  text-align: right;
+.auth-page__strength-bar--good {
+  background: #2878bd;
 }
 
-.figma-auth__toast button {
-  border: 0;
-  background: transparent;
-  color: #979faa;
-  font-size: 22px;
-  cursor: pointer;
+.auth-page__strength-bar--strong {
+  background: #079455;
 }
 
-/* Figma desktop canvas: 1440 x 1024 */
-.figma-auth__card--login {
-  margin-top: clamp(24px, 8.789vh, 90px);
-  margin-inline-start: clamp(24px, 4.653vw, 67px);
+.auth-page__strength-rules {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
 }
 
-.figma-auth__card--login h1 {
-  top: 136px;
-  inset-inline-end: 148px;
-  width: 419px;
-  height: 123px;
-  text-align: right;
+.auth-page__rule {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #344054;
+  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(16, 43, 78, 0.12);
 }
 
-.figma-auth__card--login .figma-auth__form {
-  position: absolute;
-  top: 305px;
-  inset-inline-start: 94px;
-  width: 419px;
-  height: 440px;
-  display: block;
-  direction: rtl;
+.auth-page__rule--met {
+  color: #05603a;
+  background: rgba(236, 253, 243, 0.85);
+  border-color: #abefc6;
 }
 
-.figma-auth__card--login .figma-auth__form label {
-  position: absolute;
-  inset-inline-end: 0;
-  width: 419px;
-  height: 88px;
-  gap: 0;
-}
-
-.figma-auth__card--login .figma-auth__form label:nth-of-type(1) {
-  top: 0;
-}
-
-.figma-auth__card--login .figma-auth__form label:nth-of-type(2) {
-  top: 117px;
-}
-
-.figma-auth__form label span {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  opacity: 0;
-}
-
-.figma-auth__card--login .figma-auth__forgot {
-  position: absolute;
-  inset-inline-start: 0;
-  top: 208px;
-  width: 419px;
-  height: 34px;
-  margin: 0;
-  text-align: right;
-  direction: rtl;
-  white-space: nowrap;
-}
-
-.figma-auth__card--login .figma-auth__primary {
-  position: absolute;
-  inset-inline-end: 223px;
-  bottom: -15px;
-  width: 162px;
-}
-
-.figma-auth__card--login .figma-auth__error {
-  position: absolute;
-  inset-inline-start: 0;
-  top: 320px;
-  width: 419px;
-  margin: 0;
-  text-align: right;
-}
-
-.figma-auth__card--narrow h1 {
-  top: 144px;
-  inset-inline-end: 93px;
-  width: 419px;
-  height: 97px;
-  text-align: center;
-}
-
-.figma-auth__card--narrow {
-  background-image: url('../../../assets/forgot-password-frame.svg');
-}
-
-.figma-auth__card--narrow .figma-auth__subtitle {
-  position: absolute;
-  top: 266px;
-  inset-inline-end: 173px;
-  width: 400px;
-  margin: 0;
-  text-align: right;
-  direction: rtl;
-}
-
-.figma-auth__card--narrow .figma-auth__form {
-  position: absolute;
-  top: 392px;
-  inset-inline-end: 103px;
-  width: 419px;
-}
-
-.figma-auth__card--narrow .figma-auth__form input {
-  height: 88px;
-}
-
-.figma-auth__card--narrow .figma-auth__actions {
-  position: absolute;
-  top: 282px;
-  inset-inline-end: 0;
-  width: 419px;
-  margin: 0;
-  justify-content: space-between;
-}
-
-.figma-auth__card--narrow > .figma-auth__primary {
-  position: absolute;
-  top: 532px;
-  inset-inline-end: 50%;
-  transform: translateX(-50%);
-  max-width: calc(100% - 48px);
-}
-
-.figma-auth__card--logout h1 {
-  top: 168px;
-  inset-inline-end: 154px;
-  width: 419px;
-  height: 97px;
-  text-align: right;
-}
-
-.figma-auth__card--logout {
-  background-image: url('../../../assets/logout-frame.svg');
-}
-
-.figma-auth__card--logout .figma-auth__question {
-  position: absolute;
-  top: 287px;
-  inset-inline-end: 49px;
-  width: 507px;
-  margin: 0;
-  text-align: right;
-}
-
-.figma-auth__card--logout .figma-auth__actions {
-  position: absolute;
-  top: 532px;
-  inset-inline-end: 103px;
-  width: 419px;
-  margin: 0;
-  flex-direction: row;
-  justify-content: space-between;
-}
-
-@media (max-width: 900px), (max-height: 760px) {
-  html,
-  body,
-  #root {
-    height: auto;
-    min-height: 100%;
-    overflow-x: hidden;
-    overflow-y: auto;
-  }
-
-  .figma-auth {
-    align-items: center;
+/* Responsive Breakpoints */
+@media (max-width: 900px) {
+  .auth-page {
     justify-content: center;
-    min-height: 100vh;
-    height: auto;
-    padding: 16px 0;
-    overflow: visible;
+    padding: 24px 18px;
+    background-position: 42% center;
   }
 
-  .figma-auth__card,
-  .figma-auth__card--narrow,
-  .figma-auth__card--login,
-  .figma-auth__card--logout {
-    width: min(calc(100vw - 32px), 606px);
-    height: auto;
-    min-height: 0;
-    margin: 0;
-    padding: 40px clamp(20px, 6vw, 36px);
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 24px;
-    background-size: 100% 100%;
-    transform: none;
+  .auth-page .auth-card.auth-page__card {
+    min-height: auto;
+  }
+}
+
+@media (max-width: 520px) {
+  .auth-page .auth-card.auth-page__card {
+    padding: 28px 20px;
+    border-radius: 14px;
   }
 
-  .figma-auth__card h1 {
-    position: static;
-    width: auto;
-    height: auto;
-    margin: 0;
-    font-size: clamp(28px, 7vw, 36px);
-    line-height: 1.35;
-    text-align: center;
+  .auth-page__actions {
+    gap: 12px;
   }
 
-  .figma-auth__form,
-  .figma-auth__card--login .figma-auth__form,
-  .figma-auth__card--narrow .figma-auth__form {
-    position: static;
-    width: 100%;
-    height: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-  }
-
-  .figma-auth__form label,
-  .figma-auth__card--login .figma-auth__form label {
-    position: static;
-    width: 100%;
-    height: auto;
-    gap: 8px;
-  }
-
-  .figma-auth__form label span {
-    position: static;
-    width: auto;
-    height: auto;
-    overflow: visible;
-    opacity: 1;
-    font-size: 14px;
-  }
-
-  .figma-auth__form input {
-    height: 64px;
-    padding: 12px 16px;
-    font-size: clamp(16px, 4vw, 20px);
-  }
-
-  .figma-auth__forgot,
-  .figma-auth__card--login .figma-auth__forgot {
-    position: static;
-    align-self: flex-start;
-    width: auto;
-    height: auto;
-    margin: 0;
-    font-size: 16px;
-    white-space: normal;
-  }
-
-  .figma-auth__subtitle,
-  .figma-auth__card--narrow .figma-auth__subtitle,
-  .figma-auth__question,
-  .figma-auth__card--logout .figma-auth__question {
-    position: static;
-    width: auto;
-    margin: 0;
-    font-size: clamp(18px, 4.5vw, 22px);
-    line-height: 1.7;
-    text-align: center;
-  }
-
-  .figma-auth__error,
-  .figma-auth__card--login .figma-auth__error {
-    position: static;
-    width: auto;
-    margin: 0;
-    font-size: 16px;
-  }
-
-  .figma-auth__actions,
-  .figma-auth__card--narrow .figma-auth__actions,
-  .figma-auth__card--logout .figma-auth__actions {
-    position: static;
-    width: 100%;
-    margin: 0;
-    justify-content: center;
-    gap: 16px;
-  }
-
-  .figma-auth__primary,
-  .figma-auth__card--login .figma-auth__primary {
-    position: static;
-    inset: auto;
-    width: auto;
-    min-width: min(130px, 100%);
-    max-width: 100%;
-    height: 60px;
-    margin: 0;
-    padding: 0 20px;
-    font-size: 22px;
-    white-space: normal;
-  }
-
-  .figma-auth__actions .figma-auth__primary {
+  .auth-page__actions .auth-button {
     flex: 1;
-    min-width: 0;
-  }
-
-  .figma-auth__card--login .figma-auth__primary {
-    align-self: flex-end;
-  }
-
-  .figma-auth__card--narrow > .figma-auth__primary {
-    position: static;
-    align-self: center;
-    width: min(100%, 360px);
-    max-width: 100%;
-    transform: none;
-  }
-
-  .figma-auth__card--logout .figma-auth__actions {
-    flex-direction: row-reverse;
-  }
-
-  .figma-auth__toast {
-    position: fixed;
-    top: 16px;
-    inset-inline-end: 50%;
-    transform: translateX(-50%);
-  }
-
-  .figma-auth__toast {
-    width: min(390px, calc(100vw - 32px));
+    min-width: 112px;
   }
 }
 
-@media (min-width: 901px) and (max-height: 900px) {
-  .figma-auth__card {
-    transform: scale(0.82);
-    transform-origin: top right;
+@media (prefers-reduced-motion: reduce) {
+  .auth-page .auth-card.auth-page__card {
+    animation: none;
   }
-}
-
-@media (min-width: 901px) and (max-height: 760px) {
-  .figma-auth__card { transform: none; }
 }

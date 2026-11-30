@@ -1,18 +1,31 @@
-import type { CSSProperties } from 'react'
 import { useNavigate } from 'react-router-dom'
-import vesselImage from '../../../assets/login-error-vessel.png'
-import './FigmaAuthPages.css'
+import { AuthAlert, AuthButton } from '../components'
+import AuthPageShell from './AuthPageShell'
 
 function ResetPasswordSuccessPage() {
   const navigate = useNavigate()
+
   return (
-    <main className="figma-auth" dir="rtl" style={{ '--auth-hero': `url(${vesselImage})` } as CSSProperties}>
-      <section className="figma-auth__card figma-auth__card--narrow" aria-label="تمت إعادة تعيين كلمة المرور">
-        <h1>تمت العملية بنجاح</h1>
-        <p className="figma-auth__subtitle">تم تعيين كلمة المرور الجديدة بنجاح</p>
-        <button className="figma-auth__primary" type="button" onClick={() => navigate('/login')}>تسجيل الدخول</button>
-      </section>
-    </main>
+    <AuthPageShell
+      title="تمت العملية بنجاح"
+      description="تم تحديث كلمة المرور الخاصة بحسابك بأمان"
+    >
+      <div className="auth-page__form">
+        <AuthAlert type="success">
+          يمكنك الآن استخدام كلمة المرور الجديدة لتسجيل الدخول إلى حسابك.
+        </AuthAlert>
+
+        <div className="auth-page__actions">
+          <AuthButton
+            type="button"
+            variant="primary"
+            onClick={() => navigate('/login', { replace: true })}
+          >
+            تسجيل الدخول
+          </AuthButton>
+        </div>
+      </div>
+    </AuthPageShell>
   )
 }
 
