@@ -1,4 +1,5 @@
-import axios from "axios";
+import authService from "../services/authService";
+import { setAccessToken as setApiAccessToken } from "../../../services/api/apiClient";
 import {
   createContext,
   useCallback,
@@ -122,80 +123,9 @@ export interface AuthProviderProps {
   skipInitialRefresh?: boolean;
 }
 
-const AUTH_ENDPOINTS = {
-  LOGIN: "/api/auth/login/web",
-  FORGOT_PASSWORD: "/api/auth/forgot-password",
-  RESET_PASSWORD: "/api/auth/password",
-  REFRESH: "/api/auth/refresh",
-  LOGOUT: "/api/auth/logout",
-} as const;
 
 const AUTH_USER_STORAGE_KEY = "smart_port_auth_user";
 const AUTH_LOGOUT_EVENT_KEY = "smart_port_auth_logout_at";
-
-function resolveApiBaseUrl(): string {
-  const configured = import.meta.env.VITE_API_BASE_URL;
-  if (typeof configured === "string" && configured.trim().length > 0) {
-    return configured
-      .trim()
-      .replace(/\/+$/, "")
-      .replace(/\/api$/i, "");
-  }
-
-  return "http://localhost:5000";
-}
-
-const defaultHttpClient = axios.create({
-  baseURL: resolveApiBaseUrl(),
-  withCredentials: true,
-  headers: {
-    "Content-Type": "application/json",
-  },
-});
-
-const defaultAuthService: AuthService = {
-  login: async (credentials) => {
-    const { data } = await defaultHttpClient.post<LoginResponse>(
-      AUTH_ENDPOINTS.LOGIN,
-      credentials,
-    );
-    return data;
-  },
-  forgotPassword: async (payload) => {
-    const { data } = await defaultHttpClient.post<ForgotPasswordResponse>(
-      AUTH_ENDPOINTS.FORGOT_PASSWORD,
-      payload,
-    );
-    return data;
-  },
-  resetPassword: async (payload) => {
-    const { data } = await defaultHttpClient.post<ResetPasswordResponse>(
-      AUTH_ENDPOINTS.RESET_PASSWORD,
-      payload,
-    );
-    return data;
-  },
-  refreshAccessToken: async () => {
-    const { data } = await defaultHttpClient.post<RefreshTokenResponse>(
-      AUTH_ENDPOINTS.REFRESH,
-    );
-    return data;
-  },
-  logout: async (accessToken) => {
-    const { data } = await defaultHttpClient.post<LogoutResponse>(
-      AUTH_ENDPOINTS.LOGOUT,
-      undefined,
-      accessToken
-        ? {
-            headers: {
-              Authorization: `Bearer ${accessToken}`,
-            },
-          }
-        : undefined,
-    );
-    return data;
-  },
-};
 
 function parseStoredUser(raw: string | null): AuthUser | null {
   if (!raw) {
@@ -349,12 +279,15 @@ export const AuthContext = createContext<AuthContextValue | null>(null);
  */
 export function AuthProvider({
   children,
-  service = defaultAuthService,
+  service = authService,
   storage = browserProfileStorage,
   skipInitialRefresh = false,
 }: AuthProviderProps) {
   const [user, setUserState] = useState<AuthUser | null>(null);
   const [accessToken, setAccessToken] = useState<string | null>(null);
+  useEffect(() => {
+  setApiAccessToken(accessToken);
+}, [accessToken]);
   const [accessTokenExpiresAt, setAccessTokenExpiresAt] = useState<
     string | null
   >(null);

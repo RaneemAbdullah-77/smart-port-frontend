@@ -1,29 +1,115 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
-import CheckEmailPage from './features/auth/pages/CheckEmailPage'
-import EmailVerificationResultPage from './features/auth/pages/EmailVerificationResultPage'
-import ForgotPasswordPage from './features/auth/pages/ForgotPasswordPage'
+
+import { Navigate, Route, Routes } from 'react-router-dom'
+
 import LoginPage from './features/auth/pages/LoginPage'
 import LoginErrorPage from './features/auth/pages/LoginErrorPage'
-import LogoutPage from './features/auth/pages/LogoutPage'
-import ResetPasswordSuccessPage from './features/auth/pages/ResetPasswordSuccessPage'
+import ForgotPasswordPage from './features/auth/pages/ForgotPasswordPage'
 import SetPasswordPage from './features/auth/pages/SetPasswordPage'
+import CheckEmailPage from './features/auth/pages/CheckEmailPage'
+import EmailVerificationResultPage from './features/auth/pages/EmailVerificationResultPage'
+import ResetPasswordSuccessPage from './features/auth/pages/ResetPasswordSuccessPage'
+import LogoutPage from './features/auth/pages/LogoutPage'
+import ProtectedRoute from './routes/guards/ProtectedRoute'
+import GuestRoute from './routes/guards/GuestRoute'
 
 function App() {
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Navigate to="/login" replace />} />
-        <Route path="/login" element={<LoginPage />} />
-        <Route path="/login-error" element={<LoginErrorPage />} />
-        <Route path="/forgot-password" element={<ForgotPasswordPage />} />
-        <Route path="/set-password" element={<SetPasswordPage />} />
-        <Route path="/check-email" element={<CheckEmailPage />} />
-        <Route path="/verify-email" element={<EmailVerificationResultPage />} />
-        <Route path="/reset-password-success" element={<ResetPasswordSuccessPage />} />
-        <Route path="/logout" element={<LogoutPage />} />
-        <Route path="*" element={<Navigate to="/login" replace />} />
-      </Routes>
-    </BrowserRouter>
+    <Routes>
+      {/* Default route */}
+      <Route
+        path="/"
+        element={<Navigate to="/dashboard" replace />}
+      />
+
+      {/* Guest-only routes */}
+      <Route
+        path="/login"
+        element={
+          <GuestRoute redirectTo="/dashboard">
+            <LoginPage />
+          </GuestRoute>
+        }
+      />
+
+      <Route
+        path="/login-error"
+        element={
+          <GuestRoute redirectTo="/dashboard">
+            <LoginErrorPage />
+          </GuestRoute>
+        }
+      />
+
+      <Route
+        path="/forgot-password"
+        element={
+          <GuestRoute redirectTo="/dashboard">
+            <ForgotPasswordPage />
+          </GuestRoute>
+        }
+      />
+
+      <Route
+        path="/set-password"
+        element={
+          <GuestRoute redirectTo="/dashboard">
+            <SetPasswordPage />
+          </GuestRoute>
+        }
+      />
+
+      <Route
+        path="/check-email"
+        element={
+          <GuestRoute redirectTo="/dashboard">
+            <CheckEmailPage />
+          </GuestRoute>
+        }
+      />
+
+      <Route
+        path="/verify-email"
+        element={
+          <GuestRoute redirectTo="/dashboard">
+            <EmailVerificationResultPage />
+          </GuestRoute>
+        }
+      />
+
+      <Route
+        path="/reset-password-success"
+        element={
+          <GuestRoute redirectTo="/dashboard">
+            <ResetPasswordSuccessPage />
+          </GuestRoute>
+        }
+      />
+
+      {/* Authenticated routes */}
+      <Route
+  path="/dashboard"
+  element={
+    <ProtectedRoute>
+      <div>Dashboard will be implemented soon.</div>
+    </ProtectedRoute>
+  }
+/>
+
+      <Route
+        path="/logout"
+        element={
+          <ProtectedRoute>
+            <LogoutPage />
+          </ProtectedRoute>
+        }
+      />
+
+      {/* Unknown routes */}
+      <Route
+        path="*"
+        element={<Navigate to="/dashboard" replace />}
+      />
+    </Routes>
   )
 }
 

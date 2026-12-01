@@ -1,37 +1,52 @@
+
 import { useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { AuthAlert, AuthButton, AuthInput } from '../components'
 import AuthPageShell from './AuthPageShell'
-import { isValidEmail, waitBrief } from './authPageUtils'
+import { isValidEmail } from './authPageUtils'
+import { useForgotPassword } from '../hooks/useForgotPassword'
 
 function ForgotPasswordPage() {
   const navigate = useNavigate()
+
+  const {
+    forgotPassword,
+    isLoading,
+    error,
+  } = useForgotPassword()
+
   const [email, setEmail] = useState('')
-  const [errorMessage, setErrorMessage] = useState('')
-  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [validationError, setValidationError] = useState('')
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
+
     const trimmedEmail = email.trim()
 
     if (!trimmedEmail) {
-      setErrorMessage('يرجى إدخال البريد الإلكتروني أولاً')
+      setValidationError('يرجى إدخال البريد الإلكتروني أولاً')
       return
     }
 
     if (!isValidEmail(trimmedEmail)) {
-      setErrorMessage('يرجى إدخال بريد إلكتروني صحيح')
+      setValidationError('يرجى إدخال بريد إلكتروني صحيح')
       return
     }
 
-    setIsSubmitting(true)
-    setErrorMessage('')
+    setValidationError('')
 
     try {
-      await waitBrief(450)
-      navigate('/check-email', { state: { email: trimmedEmail } })
-    } finally {
-      setIsSubmitting(false)
+      await forgotPassword({
+        email: trimmedEmail,
+      })
+
+      navigate('/check-email', {
+        state: {
+          email: trimmedEmail,
+        },
+      })
+    } catch {
+      // The hook handles and stores the API error.
     }
   }
 
@@ -39,10 +54,14 @@ function ForgotPasswordPage() {
     <AuthPageShell
       title="استعادة كلمة المرور"
       description={'هل نسيت كلمة المرور؟\nيرجى إدخال البريد الخاص بك لإعادة إنشاء كلمة المرور'}
-      loading={isSubmitting}
+      loading={isLoading}
       loadingLabel="جاري إرسال رابط الاستعادة..."
     >
-      <form className="auth-page__form" onSubmit={(e) => void handleSubmit(e)} noValidate>
+      <form
+        className="auth-page__form"
+        onSubmit={(event) => void handleSubmit(event)}
+        noValidate
+      >
         <AuthInput
           type="email"
           name="email"
@@ -54,30 +73,39 @@ function ForgotPasswordPage() {
           value={email}
           onChange={(event) => {
             setEmail(event.target.value)
-            if (errorMessage) {
-              setErrorMessage('')
-            }
+            setValidationError('')
           }}
-          aria-invalid={Boolean(errorMessage)}
-          className={errorMessage ? 'auth-input--error' : ''}
-          disabled={isSubmitting}
+          aria-invalid={Boolean(validationError)}
+          className={validationError ? 'auth-input--error' : ''}
+          disabled={isLoading}
         />
 
-        {errorMessage && <AuthAlert type="error">{errorMessage}</AuthAlert>}
+        {validationError && (
+          <AuthAlert type="error">
+            {validationError}
+          </AuthAlert>
+        )}
+
+        {error && !validationError && (
+          <AuthAlert type="error">
+            {error.message}
+          </AuthAlert>
+        )}
 
         <div className="auth-page__actions">
           <AuthButton
             type="button"
             variant="primary"
             onClick={() => navigate('/login')}
-            disabled={isSubmitting}
+            disabled={isLoading}
           >
             رجوع
           </AuthButton>
+
           <AuthButton
             type="submit"
             variant="primary"
-            loading={isSubmitting}
+            loading={isLoading}
           >
             إرسال
           </AuthButton>

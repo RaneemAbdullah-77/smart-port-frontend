@@ -1,60 +1,61 @@
+
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { AuthButton } from '../components'
+import { AuthAlert, AuthButton } from '../components'
 import AuthPageShell from './AuthPageShell'
-import { waitBrief } from './authPageUtils'
-
-const SESSION_KEYS = [
-  'smart_port_auth_user',
-  'smart_port_auth_tokens',
-  'smart_port_auth_logout_at',
-] as const
-
-function clearStoredSessionKeys() {
-  if (typeof window === 'undefined') {
-    return
-  }
-
-  try {
-    for (const key of SESSION_KEYS) {
-      window.localStorage.removeItem(key)
-      window.sessionStorage.removeItem(key)
-    }
-  } catch {
-    // Ignore restricted browser storage access.
-  }
-}
+import { useLogout } from '../hooks/useLogout'
 
 function LogoutPage() {
   const navigate = useNavigate()
-  const [isLoggingOut, setIsLoggingOut] = useState(false)
+
+  const {
+    logout,
+    isLoading,
+    error,
+    message,
+  } = useLogout()
+
+  const [localError, setLocalError] = useState('')
 
   const handleConfirmLogout = async () => {
-    setIsLoggingOut(true)
-    try {
-      await waitBrief(400)
-      clearStoredSessionKeys()
-      navigate('/login', {
-        replace: true,
-        state: { notice: 'تم تسجيل الخروج من النظام بنجاح' },
-      })
-    } finally {
-      setIsLoggingOut(false)
+    setLocalError('')
+
+    const response = await logout()
+
+    // The hook returns undefined if the API request fails.
+    // The AuthContext still clears the local session.
+    if (error) {
+      setLocalError(error.message)
+      return
     }
+
+    if (!response && !message) {
+      setLocalError('تم إنهاء الجلسة محليًا، لكن لم نتأكد من استجابة الخادم.')
+      navigate('/login', { replace: true })
+      return
+    }
+
+    navigate('/login', {
+      replace: true,
+      state: {
+        notice: 'تم تسجيل الخروج من النظام بنجاح',
+      },
+    })
   }
 
   const handleCancel = () => {
-    if (typeof window !== 'undefined' && window.history.length > 1) {
+    if (window.history.length > 1) {
       navigate(-1)
       return
     }
+
     navigate('/login')
   }
 
   return (
     <AuthPageShell
       title="تسجيل الخروج"
-      loading={isLoggingOut}
+      loading={isLoading}
       loadingLabel="جاري إنهاء الجلسة بأمان..."
     >
       <div className="auth-page__form">
@@ -64,19 +65,27 @@ function LogoutPage() {
           الخروج من النظام؟
         </p>
 
+        {(localError || error) && (
+          <AuthAlert type="error">
+            {localError || error?.message}
+          </AuthAlert>
+        )}
+
         <div className="auth-page__actions">
           <AuthButton
             type="button"
             variant="primary"
-            loading={isLoggingOut}
+            loading={isLoading}
+            disabled={isLoading}
             onClick={() => void handleConfirmLogout()}
           >
             نعم
           </AuthButton>
+
           <AuthButton
             type="button"
             variant="primary"
-            disabled={isLoggingOut}
+            disabled={isLoading}
             onClick={handleCancel}
           >
             لا
