@@ -1,14 +1,115 @@
-import AuthLayout from './features/auth/layouts/AuthLayout'
+
+import { Navigate, Route, Routes } from 'react-router-dom'
+
+import LoginPage from './features/auth/pages/LoginPage'
+import LoginErrorPage from './features/auth/pages/LoginErrorPage'
+import ForgotPasswordPage from './features/auth/pages/ForgotPasswordPage'
+import SetPasswordPage from './features/auth/pages/SetPasswordPage'
+import CheckEmailPage from './features/auth/pages/CheckEmailPage'
+import EmailVerificationResultPage from './features/auth/pages/EmailVerificationResultPage'
+import ResetPasswordSuccessPage from './features/auth/pages/ResetPasswordSuccessPage'
+import LogoutPage from './features/auth/pages/LogoutPage'
+import ProtectedRoute from './routes/guards/ProtectedRoute'
+import GuestRoute from './routes/guards/GuestRoute'
 
 function App() {
   return (
-    <AuthLayout
-      title="مرحباً بعودتك"
-      description="سجّل الدخول إلى حسابك للمتابعة"
-      pageLabel="SMART PORT"
-    >
-      <p>مكونات المصادقة جاهزة للربط.</p>
-    </AuthLayout>
+    <Routes>
+      {/* Default route */}
+      <Route
+        path="/"
+        element={<Navigate to="/dashboard" replace />}
+      />
+
+      {/* Guest-only routes */}
+      <Route
+        path="/login"
+        element={
+          <GuestRoute redirectTo="/dashboard">
+            <LoginPage />
+          </GuestRoute>
+        }
+      />
+
+      <Route
+        path="/login-error"
+        element={
+          <GuestRoute redirectTo="/dashboard">
+            <LoginErrorPage />
+          </GuestRoute>
+        }
+      />
+
+      <Route
+        path="/forgot-password"
+        element={
+          <GuestRoute redirectTo="/dashboard">
+            <ForgotPasswordPage />
+          </GuestRoute>
+        }
+      />
+
+      <Route
+        path="/set-password"
+        element={
+          <GuestRoute redirectTo="/dashboard">
+            <SetPasswordPage />
+          </GuestRoute>
+        }
+      />
+
+      <Route
+        path="/check-email"
+        element={
+          <GuestRoute redirectTo="/dashboard">
+            <CheckEmailPage />
+          </GuestRoute>
+        }
+      />
+
+      <Route
+        path="/verify-email"
+        element={
+          <GuestRoute redirectTo="/dashboard">
+            <EmailVerificationResultPage />
+          </GuestRoute>
+        }
+      />
+
+      <Route
+        path="/reset-password-success"
+        element={
+          <GuestRoute redirectTo="/dashboard">
+            <ResetPasswordSuccessPage />
+          </GuestRoute>
+        }
+      />
+
+      {/* Authenticated routes */}
+      <Route
+  path="/dashboard"
+  element={
+    <ProtectedRoute>
+      <div>Dashboard will be implemented soon.</div>
+    </ProtectedRoute>
+  }
+/>
+
+      <Route
+        path="/logout"
+        element={
+          <ProtectedRoute>
+            <LogoutPage />
+          </ProtectedRoute>
+        }
+      />
+
+      {/* Unknown routes */}
+      <Route
+        path="*"
+        element={<Navigate to="/dashboard" replace />}
+      />
+    </Routes>
   )
 }
 
