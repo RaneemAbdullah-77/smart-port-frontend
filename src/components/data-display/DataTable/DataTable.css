@@ -1,0 +1,124 @@
+.data-table-wrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.data-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: start;
+  color: #173b60;
+  font-size: 14px;
+}
+
+.data-table th,
+.data-table td {
+  text-align: start;
+}
+
+.data-table th {
+  padding: 14px 16px;
+  background: #f5f8fc;
+  border-bottom: 1px solid #e2e8f0;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.data-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid #edf1f5;
+  white-space: nowrap;
+}
+
+.data-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.data-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.data-table__sort {
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: inherit;
+  cursor: pointer;
+}
+
+.data-table__sort:hover {
+  color: #2878bd;
+}
+
+.data-table__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.data-table__action {
+  padding: 6px 10px;
+  border: 1px solid #d8e1eb;
+  border-radius: 5px;
+  background: #fff;
+  color: #2878bd;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.data-table__action:hover {
+  background: #edf5fc;
+}
+
+.data-table__action--danger {
+  color: #dc3545;
+  border-color: #f1c5ca;
+}
+
+.data-table__action--danger:hover {
+  background: #fff1f2;
+}
+
+@media (max-width: 768px) {
+  .data-table {
+    font-size: 12px;
+  }
+
+  .data-table th,
+  .data-table td {
+    padding: 11px 12px;
+  }
+}
+.data-table td[colspan] {
+  padding: 32px 16px;
+  text-align: center;
+  color: #718096;
+  white-space: normal;
+}
+
+.data-table__sort:focus-visible,
+.data-table__action:focus-visible {
+  outline: 2px solid #2878bd;
+  outline-offset: 3px;
+}
+
+.data-table__action--danger:focus-visible {
+  outline-color: #dc3545;
+}
+
+.data-table__action:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
