@@ -9,8 +9,12 @@ import CheckEmailPage from './features/auth/pages/CheckEmailPage'
 import EmailVerificationResultPage from './features/auth/pages/EmailVerificationResultPage'
 import ResetPasswordSuccessPage from './features/auth/pages/ResetPasswordSuccessPage'
 import LogoutPage from './features/auth/pages/LogoutPage'
+
 import ProtectedRoute from './routes/guards/ProtectedRoute'
 import GuestRoute from './routes/guards/GuestRoute'
+
+import DashboardLayout from './features/dashboard/layouts/DashboardLayout'
+import DashboardPage from './features/dashboard/pages/DashboardPage'
 
 function App() {
   return (
@@ -87,13 +91,27 @@ function App() {
 
       {/* Authenticated routes */}
       <Route
-  path="/dashboard"
-  element={
-    <ProtectedRoute>
-      <div>Dashboard will be implemented soon.</div>
-    </ProtectedRoute>
-  }
-/>
+        element={
+          <ProtectedRoute>
+            <DashboardLayout />
+          </ProtectedRoute>
+        }
+      >
+        <Route
+          path="/dashboard"
+          element={<DashboardPage />}
+        />
+      </Route>
+
+      {/* Development-only Dashboard preview */}
+      {import.meta.env.DEV && (
+        <Route element={<DashboardLayout />}>
+          <Route
+            path="/dashboard-preview"
+            element={<DashboardPage />}
+          />
+        </Route>
+      )}
 
       <Route
         path="/logout"

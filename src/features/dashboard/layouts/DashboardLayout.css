@@ -1,0 +1,16 @@
+.dashboard-layout {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background-color: #f3f7f9;
+}
+
+.dashboard-layout__content {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 24px;
+    background-color: #f3f7f9;
+}
