@@ -1,0 +1,612 @@
+/* Shared modal styles for Employees feature — aligned with Smart Port Figma theme */
+
+.emp-modal-content {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  direction: rtl;
+  color: #0b2240;
+}
+
+.emp-info-callout {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px 15px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 10px;
+  color: #1e40af;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.emp-info-callout__icon {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: #2b6cb0;
+  color: #ffffff;
+}
+
+.emp-info-callout strong {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #0b2240;
+}
+
+.emp-info-callout p {
+  margin: 0;
+}
+
+.emp-readonly-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 14px;
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 10px;
+  font-size: 12.5px;
+  color: #475569;
+}
+
+.emp-readonly-strip__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.emp-readonly-strip__code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11.5px;
+  color: #0b2240;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 2px 7px;
+  direction: ltr;
+}
+
+.emp-invite-success-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+  background: linear-gradient(135deg, #ecfdf5 0%, #eff6ff 100%);
+  border: 1px solid #a7f3d0;
+  border-radius: 12px;
+}
+
+.emp-invite-success-card__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.emp-invite-success-card__icon {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #047857;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.emp-invite-success-card__head h3 {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 800;
+  color: #065f46;
+}
+
+.emp-invite-success-card__head p {
+  margin: 0;
+  font-size: 13px;
+  color: #1e3a5f;
+  line-height: 1.6;
+}
+
+.emp-invite-success-card__meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.emp-alert-error {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 10px;
+  color: #b91c1c;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.emp-alert-error__body {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.emp-alert-error__icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.emp-modal-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 28px 16px;
+  color: #475569;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.emp-modal-spinner {
+  width: 20px;
+  height: 20px;
+  border: 2.5px solid #e2e8f0;
+  border-top-color: #2b6cb0;
+  border-radius: 50%;
+  animation: emp-modal-spin 0.75s linear infinite;
+}
+
+@keyframes emp-modal-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.emp-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.emp-form__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.emp-form__full {
+  grid-column: 1 / -1;
+}
+
+.emp-input--ltr {
+  direction: ltr;
+  text-align: left;
+}
+
+.emp-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.emp-modal-footer--end {
+  justify-content: flex-end;
+}
+
+.emp-modal-footer__group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Figma Employee Avatar + Corner Department Tile */
+.emp-avatar-composite {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+}
+
+.emp-avatar-composite--lg {
+  width: 60px;
+  height: 60px;
+}
+
+.emp-avatar {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0;
+  user-select: none;
+}
+
+.emp-avatar--sm {
+  width: 38px;
+  height: 38px;
+  font-size: 12.5px;
+}
+
+.emp-avatar--lg {
+  width: 54px;
+  height: 54px;
+  font-size: 19px;
+  box-shadow: 0 6px 14px rgba(11, 34, 64, 0.16);
+}
+
+.emp-avatar--navy {
+  background: linear-gradient(135deg, #0b2240 0%, #2b6cb0 100%);
+}
+
+.emp-avatar--teal {
+  background: linear-gradient(135deg, #0f5257 0%, #0d9488 100%);
+}
+
+.emp-avatar--blue {
+  background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+}
+
+.emp-avatar--indigo {
+  background: linear-gradient(135deg, #312e81 0%, #4f46e5 100%);
+}
+
+.emp-avatar-dept-badge {
+  position: absolute;
+  bottom: -2px;
+  inset-inline-end: -3px;
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  background: #eff6ff;
+  border: 1.5px solid #ffffff;
+  color: #2b6cb0;
+  box-shadow: 0 1px 3px rgba(11, 34, 64, 0.14);
+}
+
+.emp-avatar-composite--lg .emp-avatar-dept-badge {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+}
+
+/* Figma Pastel Shift & Status Pills */
+.emp-shift-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+
+.emp-shift-badge--morning {
+  background: #eff6ff;
+  border-color: rgba(29, 78, 216, 0.22);
+  color: #1d4ed8;
+}
+
+.emp-shift-badge--evening {
+  background: #f5f3ff;
+  border-color: rgba(124, 58, 237, 0.22);
+  color: #7c3aed;
+}
+
+.emp-shift-badge--night {
+  background: #fef2f2;
+  border-color: rgba(220, 38, 38, 0.22);
+  color: #dc2626;
+}
+
+.emp-shift-badge--neutral {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+  color: #475569;
+}
+
+/* Figma StatusBadge Overrides scoped via wrapper */
+.emp-status-wrap .status-badge {
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  gap: 6px;
+}
+
+.emp-status-wrap--active .status-badge {
+  background: #def7ec;
+  color: #047857;
+}
+
+.emp-status-wrap--active .status-badge__dot {
+  background: #10b981;
+}
+
+.emp-status-wrap--absent .status-badge {
+  background: #ffedd5;
+  color: #c2410c;
+}
+
+.emp-status-wrap--absent .status-badge__dot {
+  background: #f97316;
+}
+
+.emp-status-wrap--on-leave .status-badge {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.emp-status-wrap--on-leave .status-badge__dot {
+  background: #f59e0b;
+}
+
+.emp-status-wrap--pending .status-badge {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.emp-status-wrap--pending .status-badge__dot {
+  background: #0284c7;
+}
+
+.emp-status-wrap--inactive .status-badge {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.emp-status-wrap--inactive .status-badge__dot {
+  background: #64748b;
+}
+
+.emp-status-wrap--neutral .status-badge {
+  background: #eff6ff;
+  color: #1e40af;
+}
+
+.emp-status-wrap--neutral .status-badge__dot {
+  background: #2b6cb0;
+}
+
+/* Details Modal */
+.emp-details-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 18px;
+  background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+  border: 1px solid #dbeafe;
+  border-radius: 12px;
+}
+
+.emp-details-hero__identity {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.emp-details-hero__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.emp-details-hero__name-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.emp-details-hero__name {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #0b2240;
+}
+
+.emp-code-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 6px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #0b2240;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+}
+
+.emp-details-hero__uuid {
+  margin: 0;
+  color: #64748b;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11.5px;
+  direction: ltr;
+  text-align: right;
+  word-break: break-all;
+}
+
+.emp-details-hero__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.emp-status-labeled {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.emp-status-labeled__caption {
+  font-size: 11px;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.emp-details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.emp-detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+}
+
+.emp-detail-item--full {
+  grid-column: 1 / -1;
+}
+
+.emp-detail-item__label {
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.emp-detail-item__value {
+  color: #0b2240;
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  word-break: break-word;
+}
+
+.emp-detail-item__value--ltr {
+  direction: ltr;
+  text-align: right;
+}
+
+.emp-detail-item__value--mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12.5px;
+}
+
+/* Confirm Modal */
+.emp-confirm-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.emp-confirm-icon {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+}
+
+.emp-confirm-icon--danger {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.emp-confirm-message {
+  margin: 0;
+  color: #334155;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.emp-confirm-target {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+}
+
+.emp-confirm-target__info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.emp-confirm-target__info strong {
+  color: #0b2240;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.emp-confirm-target__info span {
+  color: #64748b;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11.5px;
+  direction: ltr;
+  text-align: right;
+  word-break: break-all;
+}
+
+@media (max-width: 650px) {
+  .emp-form__grid,
+  .emp-details-grid,
+  .emp-invite-success-card__meta {
+    grid-template-columns: 1fr;
+  }
+
+  .emp-details-hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .emp-modal-footer {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .emp-modal-footer__group {
+    width: 100%;
+    justify-content: stretch;
+  }
+
+  .emp-modal-footer__group .app-button,
+  .emp-modal-footer > .app-button {
+    flex: 1;
+  }
+}

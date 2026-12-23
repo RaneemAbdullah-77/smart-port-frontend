@@ -1,0 +1,393 @@
+/* Smart Port Employees Page — Dynamic Table Composition & Figma Polish */
+
+.employees-page {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  color: #0b2240;
+  position: relative;
+  padding-bottom: 28px;
+}
+
+/* Action Feedback Toast Banner */
+.employees-toast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 16px;
+  margin-bottom: 14px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  box-shadow: 0 4px 12px rgba(11, 34, 64, 0.06);
+  animation: emp-toast-in 0.2s ease;
+}
+
+@keyframes emp-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.employees-toast--success {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+  color: #047857;
+}
+
+.employees-toast--error {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #b91c1c;
+}
+
+.employees-toast--info {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  color: #1e40af;
+}
+
+.employees-toast__body {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.employees-toast__close {
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-size: 20px;
+  line-height: 1;
+  padding: 2px 6px;
+  border-radius: 6px;
+  cursor: pointer;
+  opacity: 0.75;
+  transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.employees-toast__close:hover {
+  opacity: 1;
+  background: rgba(11, 34, 64, 0.08);
+}
+
+.employees-toast__close:focus-visible {
+  outline: 2px solid #2b6cb0;
+  outline-offset: 2px;
+}
+
+/* Dynamic Status & Shift Quick-Filter Chip Strip */
+.employees-subbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.employees-quick-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.employees-quick-filters__divider {
+  width: 1px;
+  height: 22px;
+  background: #cbd5e1;
+  flex-shrink: 0;
+}
+
+.employees-status-chips {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.employees-status-chip {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #4a5568;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.employees-status-chip:hover {
+  border-color: #cbd5e1;
+  background: #f8fafc;
+  color: #0b2240;
+}
+
+.employees-status-chip:focus-visible {
+  outline: 2px solid #2b6cb0;
+  outline-offset: 2px;
+}
+
+.employees-status-chip--active {
+  background: #0b2240;
+  border-color: #0b2240;
+  color: #ffffff;
+}
+
+.employees-status-chip--active:hover {
+  background: #14335c;
+  border-color: #14335c;
+  color: #ffffff;
+}
+
+.employees-status-chip__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.employees-status-chip__dot--active {
+  background: #10b981;
+}
+
+.employees-status-chip__dot--absent {
+  background: #f97316;
+}
+
+.employees-status-chip__dot--on-leave {
+  background: #f59e0b;
+}
+
+.employees-status-chip__dot--pending {
+  background: #0284c7;
+}
+
+.employees-status-chip__dot--inactive {
+  background: #64748b;
+}
+
+.employees-status-chip__dot--neutral {
+  background: #2b6cb0;
+}
+
+.employees-status-chip__dot--shift-morning {
+  background: #2b6cb0;
+}
+
+.employees-status-chip__dot--shift-evening {
+  background: #7c3aed;
+}
+
+.employees-status-chip__dot--shift-night {
+  background: #dc2626;
+}
+
+.employees-status-chip__dot--shift-neutral {
+  background: #64748b;
+}
+
+/* Custom Enhanced Table Cells (rendered only when matching secondary_code exists in meta_data) */
+.employees-person-cell {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding-block: 4px;
+}
+
+.employees-page .emp-avatar-composite {
+  width: 44px;
+  height: 44px;
+  position: relative;
+  overflow: visible;
+}
+
+.employees-page .emp-avatar--sm {
+  width: 40px;
+  height: 40px;
+  font-size: 13px;
+  letter-spacing: 0;
+}
+
+.employees-page .emp-avatar-dept-badge {
+  bottom: -6px;
+  inset-inline-end: -7px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #eff6ff;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 8px rgba(11, 34, 64, 0.22);
+  color: #1d4ed8;
+}
+
+.employees-person-cell__name-btn {
+  border: none;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  color: #0b2240;
+  text-align: right;
+  cursor: pointer;
+  line-height: 1.35;
+  transition: color 0.15s ease;
+}
+
+.employees-person-cell__name-btn:hover {
+  color: #2b6cb0;
+  text-decoration: underline;
+}
+
+.employees-person-cell__name-btn:focus-visible {
+  outline: 2px solid #2b6cb0;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.employees-code-cell {
+  display: inline-block;
+  color: #0b2240;
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+}
+
+.employees-phone-cell {
+  display: inline-block;
+  color: #1a202c;
+  font-size: 13px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+}
+
+.employees-date-cell {
+  display: inline-block;
+  color: #4a5568;
+  font-size: 13px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+}
+
+/* Figma 3 Soft-Tinted Icon Action Buttons */
+.employees-icon-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  flex-wrap: nowrap;
+  gap: 6px;
+}
+
+.employees-icon-btn {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    transform 0.14s ease,
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.employees-icon-btn:hover {
+  transform: translateY(-1px);
+}
+
+.employees-icon-btn:focus-visible {
+  outline: 2px solid #2b6cb0;
+  outline-offset: 2px;
+}
+
+.employees-icon-btn--view {
+  background: #ecfdf5;
+  color: #059669;
+}
+
+.employees-icon-btn--view:hover {
+  background: #d1fae5;
+  border-color: #a7f3d0;
+}
+
+.employees-icon-btn--edit {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.employees-icon-btn--edit:hover {
+  background: #dbeafe;
+  border-color: #bfdbfe;
+}
+
+.employees-icon-btn--delete {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.employees-icon-btn--delete:hover {
+  background: #fee2e2;
+  border-color: #fecaca;
+}
+
+.employees-icon-btn--delete:focus-visible {
+  outline-color: #dc2626;
+}
+
+/* Subtle Figma Decorative Maritime Wave Accent */
+.employees-decorative-wave {
+  height: 26px;
+  margin-top: 8px;
+  border-radius: 0 0 12px 12px;
+  background-image: linear-gradient(
+    176deg,
+    rgba(235, 248, 255, 0) 20%,
+    rgba(43, 108, 176, 0.06) 60%,
+    rgba(11, 34, 64, 0.1) 100%
+  );
+  pointer-events: none;
+}
+
+@media (max-width: 650px) {
+  .employees-subbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .employees-quick-filters__divider {
+    display: none;
+  }
+
+  .employees-person-cell {
+    gap: 12px;
+  }
+}

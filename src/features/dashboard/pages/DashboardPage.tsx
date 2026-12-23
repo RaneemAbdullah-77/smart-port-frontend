@@ -199,10 +199,6 @@ export default function DashboardPage() {
           <h1>لوحة التحكم الرئيسية</h1>
           <p>نظرة عامة على عمليات الميناء</p>
         </div>
-
-        <span className="dashboard-page__date">
-          Smart Port Dashboard
-        </span>
       </div>
 
       <div className="dashboard-stats">

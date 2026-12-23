@@ -15,6 +15,9 @@ import GuestRoute from './routes/guards/GuestRoute'
 
 import DashboardLayout from './features/dashboard/layouts/DashboardLayout'
 import DashboardPage from './features/dashboard/pages/DashboardPage'
+import EmployeesPage from './features/employees/pages/EmployeesPage'
+import IncomingNotificationsPage from './features/notifications/pages/IncomingNotificationsPage'
+import OutgoingNotificationsPage from './features/notifications/pages/OutgoingNotificationsPage'
 
 function App() {
   return (
@@ -101,14 +104,42 @@ function App() {
           path="/dashboard"
           element={<DashboardPage />}
         />
+        <Route
+          path="/employees"
+          element={<EmployeesPage />}
+        />
+        <Route
+          path="/notifications"
+          element={<Navigate to="/notifications/incoming" replace />}
+        />
+        <Route
+          path="/notifications/incoming"
+          element={<IncomingNotificationsPage />}
+        />
+        <Route
+          path="/notifications/outgoing"
+          element={<OutgoingNotificationsPage />}
+        />
       </Route>
 
-      {/* Development-only Dashboard preview */}
+      {/* Development-only preview routes */}
       {import.meta.env.DEV && (
         <Route element={<DashboardLayout />}>
           <Route
             path="/dashboard-preview"
             element={<DashboardPage />}
+          />
+          <Route
+            path="/employees-preview"
+            element={<EmployeesPage />}
+          />
+          <Route
+            path="/notifications/incoming-preview"
+            element={<IncomingNotificationsPage />}
+          />
+          <Route
+            path="/notifications/outgoing-preview"
+            element={<OutgoingNotificationsPage />}
           />
         </Route>
       )}
