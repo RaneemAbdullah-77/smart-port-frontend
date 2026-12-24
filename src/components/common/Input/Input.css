@@ -1,0 +1,70 @@
+
+.app-input-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+.app-input-label {
+  color: #173b60;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.app-input {
+  width: 100%;
+  min-height: 40px;
+  padding: 9px 12px;
+  border: 1px solid #d8e1eb;
+  border-radius: 6px;
+  background: #fff;
+  color: #173b60;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  box-sizing: border-box;
+}
+
+.app-input::placeholder {
+  color: #9aa8b7;
+}
+
+.app-input:focus {
+  border-color: #2878bd;
+  box-shadow: 0 0 0 3px rgba(40, 120, 189, 0.12);
+}
+
+.app-input:disabled {
+  background: #f1f4f7;
+  color: #8794a2;
+  cursor: not-allowed;
+}
+
+.app-input--error {
+  border-color: #dc3545;
+}
+
+.app-input--error:focus {
+  border-color: #dc3545;
+  box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.1);
+}
+
+.app-input-error {
+  color: #dc3545;
+  font-size: 12px;
+}
+
+.app-input-hint {
+  color: #8794a2;
+  font-size: 12px;
+}
+.app-input:hover:not(:disabled):not(:focus) {
+  border-color: #aebdcd;
+}
+
+.app-input:read-only {
+  background: #f8fafc;
+  cursor: default;
+}

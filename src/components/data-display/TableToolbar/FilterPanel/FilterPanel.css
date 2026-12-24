@@ -1,0 +1,89 @@
+
+.filter-panel {
+  width: 100%;
+  padding: 16px;
+  background: #fff;
+  border: 1px solid #e5ebf1;
+  border-radius: 8px;
+}
+
+.filter-panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.filter-panel__header h3 {
+  margin: 0;
+  color: #173b60;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.filter-panel__header button {
+  padding: 5px 10px;
+  border: none;
+  background: transparent;
+  color: #2878bd;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.filter-panel__content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 14px;
+}
+.filter-panel__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 160px;
+}
+
+.filter-panel__field label {
+  color: #173b60;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.filter-panel__field select,
+.filter-panel__field input {
+  min-height: 38px;
+  padding: 8px 10px;
+  border: 1px solid #d8e1eb;
+  border-radius: 6px;
+  color: #173b60;
+  background: #fff;
+  font-size: 14px;
+}
+
+.filter-panel__field select:focus,
+.filter-panel__field input:focus {
+  outline: none;
+  border-color: #2878bd;
+  box-shadow: 0 0 0 3px rgba(40, 120, 189, 0.1);
+}
+.filter-panel__header button:hover {
+  color: #1f639f;
+  text-decoration: underline;
+}
+
+.filter-panel__header button:focus-visible {
+  outline: 2px solid #2878bd;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.filter-panel__field {
+  flex: 1 1 160px;
+  min-width: 0;
+}
+
+.filter-panel__field select:focus-visible,
+.filter-panel__field input:focus-visible {
+  outline: 2px solid rgba(40, 120, 189, 0.2);
+  outline-offset: 1px;
+}

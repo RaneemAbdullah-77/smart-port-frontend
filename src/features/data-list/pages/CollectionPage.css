@@ -1,0 +1,146 @@
+.collection-page {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  color: #102b4e;
+}
+
+.collection-page__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.collection-page__header h1 {
+  margin: 0 0 6px;
+  color: #102b4e;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.collection-page__header p {
+  margin: 0;
+  color: #718096;
+  font-size: 13px;
+}
+
+.collection-page__card {
+  width: 100%;
+  padding: 22px;
+  background: #fff;
+  border: 1px solid #e8edf3;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px rgba(16, 43, 78, 0.04);
+}
+
+.collection-page .table-toolbar {
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.collection-page .table-toolbar__info {
+  width: 100%;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+
+.collection-page .filter-panel {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.collection-page .data-table th {
+  background: #123d6b;
+  color: #fff;
+  border-bottom: 1px solid #123d6b;
+  text-align: center;
+}
+
+.collection-page .data-table td {
+  text-align: center;
+}
+
+.collection-page .data-table__sort {
+  color: #fff;
+  width: 100%;
+}
+
+.collection-page .data-table__sort:hover {
+  color: #d8eafa;
+}
+
+.collection-page .data-table__actions {
+  justify-content: center;
+}
+
+.collection-page__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: flex-end;
+  width: 100%;
+  margin-bottom: 14px;
+}
+
+.collection-page__details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 18px;
+}
+
+.collection-page__detail {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  padding: 10px 12px;
+  background: #f8fafc;
+  border-radius: 8px;
+}
+
+.collection-page__detail dt {
+  color: #718096;
+  font-size: 12px;
+}
+
+.collection-page__detail dd {
+  margin: 0;
+  color: #173b60;
+  font-weight: 700;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.collection-page__form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.collection-page__form-actions {
+  display: flex;
+  justify-content: flex-start;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.collection-page__delete-actions {
+  display: flex;
+  justify-content: flex-start;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+@media (max-width: 900px) {
+  .collection-page__details,
+  .collection-page__form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .collection-page__card {
+    padding: 14px;
+  }
+}

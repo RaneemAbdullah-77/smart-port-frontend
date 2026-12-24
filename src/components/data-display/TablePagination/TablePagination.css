@@ -1,0 +1,70 @@
+.table-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 0;
+  color: #526579;
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+
+.table-pagination__info {
+  color: #718096;
+  font-size: 13px;
+}
+
+.table-pagination__controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.table-pagination__controls label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #173b60;
+  font-size: 13px;
+}
+
+.table-pagination__controls select {
+  min-height: 34px;
+  padding: 5px 8px;
+  border: 1px solid #d8e1eb;
+  border-radius: 6px;
+  background: #fff;
+  color: #173b60;
+}
+
+.table-pagination__controls button {
+  padding: 7px 12px;
+  border: 1px solid #d8e1eb;
+  border-radius: 5px;
+  background: #fff;
+  color: #173b60;
+  cursor: pointer;
+}
+
+.table-pagination__controls button:hover:not(:disabled) {
+  border-color: #2878bd;
+  color: #2878bd;
+}
+
+.table-pagination__controls button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+  .table-pagination {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .table-pagination__controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+}

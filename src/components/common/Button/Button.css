@@ -1,0 +1,98 @@
+.app-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-family: inherit;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+/* Sizes */
+.app-button--sm {
+  min-height: 32px;
+  padding: 4px 12px;
+  font-size: 12px;
+}
+
+.app-button--md {
+  min-height: 40px;
+  padding: 8px 18px;
+  font-size: 14px;
+}
+
+.app-button--lg {
+  min-height: 48px;
+  padding: 10px 24px;
+  font-size: 16px;
+}
+
+/* Variants */
+.app-button--primary {
+  background: #2878bd;
+  color: #fff;
+}
+
+.app-button--primary:hover:not(:disabled) {
+  background: #1f639f;
+}
+
+.app-button--secondary {
+  background: #fff;
+  border-color: #d8e1eb;
+  color: #173b60;
+}
+
+.app-button--secondary:hover:not(:disabled) {
+  background: #f5f8fc;
+}
+
+.app-button--danger {
+  background: #dc3545;
+  color: #fff;
+}
+
+.app-button--danger:hover:not(:disabled) {
+  background: #bb2d3b;
+}
+
+.app-button--ghost {
+  background: transparent;
+  color: #2878bd;
+}
+
+.app-button--ghost:hover:not(:disabled) {
+  background: #edf5fc;
+}
+
+/* States */
+.app-button:focus-visible {
+  outline: 2px solid #2878bd;
+  outline-offset: 3px;
+}
+
+.app-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.app-button__spinner {
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: app-button-spin 0.7s linear infinite;
+}
+
+@keyframes app-button-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
