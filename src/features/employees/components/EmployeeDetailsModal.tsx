@@ -42,41 +42,13 @@ export default function EmployeeDetailsModal({
     return null
   }
 
-  const departmentLabel = employee
-    ? resolveOptionLabel(
-        'departmentId',
-        employee.departmentId,
-        filtersMeta,
-      ) ?? (employee.departmentId != null
-        ? `ID: ${employee.departmentId}`
-        : '—')
-    : '—'
+  const departmentLabel = employee?.departmentNameAr || '—'
 
-  const jobTitleLabel = employee
-    ? resolveOptionLabel(
-        'jobTitleId',
-        employee.jobTitleId,
-        filtersMeta,
-      ) ?? (employee.jobTitleId != null
-        ? `ID: ${employee.jobTitleId}`
-        : '—')
-    : '—'
+  const jobTitleLabel = employee?.jobTitleNameAr || '—'
 
-  const shiftLabel = employee
-    ? resolveOptionLabel(
-        'shiftId',
-        employee.shiftId,
-        filtersMeta,
-      ) ?? null
-    : null
+  const shiftLabel = employee?.shiftNameAr || null
 
-  const employeeStatusLabel = employee
-    ? resolveOptionLabel(
-        'employeeStatusId',
-        employee.employeeStatusId,
-        filtersMeta,
-      )
-    : null
+  const employeeStatusLabel = employee?.employeeStatusNameAr || null
 
   const accountStatusLabel = employee
     ? resolveOptionLabel(
