@@ -1,4 +1,3 @@
-
 import { Navigate, Route, Routes } from 'react-router-dom'
 
 import LoginPage from './features/auth/pages/LoginPage'
@@ -15,14 +14,18 @@ import GuestRoute from './routes/guards/GuestRoute'
 
 import DashboardLayout from './features/dashboard/layouts/DashboardLayout'
 import DashboardPage from './features/dashboard/pages/DashboardPage'
+
 import VesselsPage from './features/data-list/pages/VesselsPage'
 import BerthsPage from './features/data-list/pages/BerthsPage'
 import ContainersPage from './features/data-list/pages/ContainersPage'
 
+import EmployeesPage from './features/employees/pages/EmployeesPage'
+import IncomingNotificationsPage from './features/notifications/pages/IncomingNotificationsPage'
+import OutgoingNotificationsPage from './features/notifications/pages/OutgoingNotificationsPage'
+
 function App() {
   return (
     <Routes>
-      {/* Default route */}
       <Route
         path="/"
         element={<Navigate to="/dashboard" replace />}
@@ -37,7 +40,6 @@ function App() {
           </GuestRoute>
         }
       />
-
       <Route
         path="/login-error"
         element={
@@ -46,7 +48,6 @@ function App() {
           </GuestRoute>
         }
       />
-
       <Route
         path="/forgot-password"
         element={
@@ -55,7 +56,6 @@ function App() {
           </GuestRoute>
         }
       />
-
       <Route
         path="/set-password"
         element={
@@ -64,7 +64,6 @@ function App() {
           </GuestRoute>
         }
       />
-
       <Route
         path="/check-email"
         element={
@@ -73,7 +72,6 @@ function App() {
           </GuestRoute>
         }
       />
-
       <Route
         path="/verify-email"
         element={
@@ -82,7 +80,6 @@ function App() {
           </GuestRoute>
         }
       />
-
       <Route
         path="/reset-password-success"
         element={
@@ -92,7 +89,7 @@ function App() {
         }
       />
 
-      {/* Authenticated routes */}
+      {/* Authenticated application routes */}
       <Route
         element={
           <ProtectedRoute>
@@ -100,30 +97,41 @@ function App() {
           </ProtectedRoute>
         }
       >
+        <Route path="/dashboard" element={<DashboardPage />} />
+
+        {/* MA routes */}
+        <Route path="/vessels" element={<VesselsPage />} />
+        <Route path="/berths" element={<BerthsPage />} />
+        <Route path="/containers" element={<ContainersPage />} />
+
+        {/* AH routes */}
+        <Route path="/employees" element={<EmployeesPage />} />
         <Route
-          path="/dashboard"
-          element={<DashboardPage />}
+          path="/notifications"
+          element={<Navigate to="/notifications/incoming" replace />}
         />
         <Route
-          path="/vessels"
-          element={<VesselsPage />}
+          path="/notifications/incoming"
+          element={<IncomingNotificationsPage />}
         />
         <Route
-          path="/berths"
-          element={<BerthsPage />}
-        />
-        <Route
-          path="/containers"
-          element={<ContainersPage />}
+          path="/notifications/outgoing"
+          element={<OutgoingNotificationsPage />}
         />
       </Route>
 
-      {/* Development-only Dashboard preview */}
+      {/* Development-only preview routes */}
       {import.meta.env.DEV && (
         <Route element={<DashboardLayout />}>
+          <Route path="/dashboard-preview" element={<DashboardPage />} />
+          <Route path="/employees-preview" element={<EmployeesPage />} />
           <Route
-            path="/dashboard-preview"
-            element={<DashboardPage />}
+            path="/notifications/incoming-preview"
+            element={<IncomingNotificationsPage />}
+          />
+          <Route
+            path="/notifications/outgoing-preview"
+            element={<OutgoingNotificationsPage />}
           />
         </Route>
       )}
@@ -137,7 +145,6 @@ function App() {
         }
       />
 
-      {/* Unknown routes */}
       <Route
         path="*"
         element={<Navigate to="/dashboard" replace />}

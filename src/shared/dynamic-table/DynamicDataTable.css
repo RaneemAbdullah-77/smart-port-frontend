@@ -1,0 +1,539 @@
+/* Reusable Metadata-Driven RTL Dynamic DataTable — Smart Port Layout & Sticky Trailing Column */
+
+.dynamic-table {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  color: #0b2240;
+  position: relative;
+}
+
+/* Toolbar overrides matching Smart Port Figma design */
+.dynamic-table .table-toolbar {
+  align-items: flex-start;
+  margin-bottom: 12px;
+  gap: 12px;
+}
+
+.dynamic-table .table-toolbar__info {
+  gap: 12px;
+  flex: 1 1 480px;
+}
+
+.dynamic-table .table-toolbar__info .app-search {
+  width: 340px;
+  max-width: 100%;
+  min-height: 42px;
+  padding: 0 14px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(11, 34, 64, 0.03);
+}
+
+.dynamic-table .table-toolbar__info .app-search:focus-within {
+  border-color: #2b6cb0;
+  box-shadow: 0 0 0 3px rgba(43, 108, 176, 0.12);
+}
+
+.dynamic-table .table-toolbar__info .app-search input {
+  font-family: inherit;
+  font-size: 14px;
+  color: #1a202c;
+}
+
+.dynamic-table .table-toolbar__info .app-search input::placeholder {
+  color: #718096;
+}
+
+.dynamic-table .table-toolbar__actions .app-button--primary {
+  background: #2b6cb0;
+  border-color: #2b6cb0;
+  border-radius: 8px;
+  min-height: 42px;
+  padding: 9px 20px;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 4px 6px rgba(11, 34, 64, 0.08);
+}
+
+.dynamic-table .table-toolbar__actions .app-button--primary:hover:not(:disabled) {
+  background: #1e5694;
+  border-color: #1e5694;
+}
+
+/* Filter & Export Toolbar Buttons */
+.dynamic-table__toolbar-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 8px 16px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  color: #4a5568;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(11, 34, 64, 0.03);
+  transition:
+    border-color 0.18s ease,
+    background-color 0.18s ease,
+    color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.dynamic-table__toolbar-btn:hover:not(:disabled) {
+  border-color: #cbd5e1;
+  background: #f8fafc;
+  color: #0b2240;
+}
+
+.dynamic-table__toolbar-btn:focus-visible {
+  outline: 2px solid #2b6cb0;
+  outline-offset: 2px;
+}
+
+.dynamic-table__toolbar-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.dynamic-table__toolbar-btn--active {
+  border-color: #2b6cb0;
+  background: #eff6ff;
+  color: #1e40af;
+}
+
+.dynamic-table__toolbar-btn-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #2b6cb0;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.dynamic-table__toolbar-btn-export-icon {
+  color: #15803d;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Export Dropdown Menu */
+.dynamic-table__export-menu {
+  position: relative;
+  display: inline-flex;
+}
+
+.dynamic-table__export-chevron {
+  display: inline-flex;
+  align-items: center;
+  color: #64748b;
+  transition: transform 0.16s ease;
+}
+
+.dynamic-table__export-chevron--open {
+  transform: rotate(180deg);
+}
+
+.dynamic-table__export-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  inset-inline-start: 0;
+  z-index: 30;
+  min-width: 248px;
+  padding: 6px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  box-shadow: 0 12px 28px rgba(11, 34, 64, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dynamic-table__export-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #0b2240;
+  font-family: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: background-color 0.14s ease;
+}
+
+.dynamic-table__export-option:hover {
+  background: #f1f6fd;
+}
+
+.dynamic-table__export-option:focus-visible {
+  outline: 2px solid #2b6cb0;
+  outline-offset: -2px;
+}
+
+.dynamic-table__export-option-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.dynamic-table__export-option-icon--excel {
+  background: #ecfdf5;
+  color: #15803d;
+}
+
+.dynamic-table__export-option-icon--pdf {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.dynamic-table__export-option-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.dynamic-table__export-option-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #0b2240;
+  line-height: 1.35;
+}
+
+.dynamic-table__export-option-hint {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #64748b;
+  line-height: 1.3;
+}
+
+/* Collapsible FilterPanel Polish + Rose Pill Clear Button */
+.dynamic-table .filter-panel {
+  margin-top: 2px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(11, 34, 64, 0.04);
+}
+
+.dynamic-table .filter-panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.dynamic-table .filter-panel__header h3 {
+  width: auto;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  color: #0b2240;
+}
+
+.dynamic-table .filter-panel__header button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding: 7px 15px;
+  border-radius: 999px;
+  border: 1px solid #fecaca;
+  background: linear-gradient(180deg, #fff5f5 0%, #fef2f2 100%);
+  color: #b91c1c;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(185, 28, 28, 0.08);
+  transition:
+    background-color 0.16s ease,
+    border-color 0.16s ease,
+    color 0.16s ease,
+    transform 0.14s ease,
+    box-shadow 0.16s ease;
+}
+
+.dynamic-table .filter-panel__header button::before {
+  content: '✕';
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(185, 28, 28, 0.12);
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.dynamic-table .filter-panel__header button:hover {
+  background: #fee2e2;
+  border-color: #f87171;
+  color: #991b1b;
+  text-decoration: none;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(185, 28, 28, 0.16);
+}
+
+.dynamic-table .filter-panel__header button:hover::before {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+.dynamic-table .filter-panel__header button:active {
+  transform: translateY(0);
+}
+
+.dynamic-table .filter-panel__header button:focus-visible {
+  outline: 2px solid #f87171;
+  outline-offset: 2px;
+}
+
+.dynamic-table .filter-panel__field select,
+.dynamic-table .filter-panel__field input {
+  font-family: inherit;
+}
+
+/* Error Banner with Retry Action */
+.dynamic-table__error-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 13px 16px;
+  margin-bottom: 14px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 10px;
+  color: #b91c1c;
+  font-size: 13.5px;
+}
+
+.dynamic-table__error-banner-text {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+}
+
+/* Loading & Empty Columns State Card */
+.dynamic-table__state-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 44px 24px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  color: #4a5568;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(11, 34, 64, 0.05);
+}
+
+.dynamic-table__state-card p {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.dynamic-table__state-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #eff6ff;
+  color: #2b6cb0;
+}
+
+.dynamic-table__spinner {
+  width: 28px;
+  height: 28px;
+  border: 3px solid #e2e8f0;
+  border-top-color: #2b6cb0;
+  border-radius: 50%;
+  animation: dynamic-table-spin 0.75s linear infinite;
+}
+
+@keyframes dynamic-table-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Dynamic Table Stage & Sticky Trailing Actions Column (inherits unified theme from DataTable.css) */
+.dynamic-table__stage {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.dynamic-table .data-table thead th:last-child {
+  position: sticky;
+  inset-inline-end: 0;
+  z-index: 2;
+  background: #0b2240;
+  white-space: nowrap;
+  box-shadow: none;
+  border-inline-start: none;
+}
+
+.dynamic-table .data-table tbody td:last-child:not([colspan]) {
+  position: sticky;
+  inset-inline-end: 0;
+  z-index: 1;
+  background: #ffffff;
+  white-space: nowrap;
+  box-shadow: none;
+  border-inline-start: none;
+  transition: background-color 0.14s ease;
+}
+
+.dynamic-table .data-table tbody td:last-child:not([colspan]) > * {
+  justify-content: center;
+  margin-inline: auto;
+}
+
+.dynamic-table .data-table tbody tr:nth-child(even) td:last-child:not([colspan]) {
+  background: #f8fafc;
+}
+
+.dynamic-table .data-table tbody tr:hover td:last-child:not([colspan]) {
+  background: #f1f6fd;
+}
+
+/* Built-in Generic Cell Formatting */
+.dynamic-table__empty-cell {
+  color: #94a3b8;
+}
+
+.dynamic-table__date {
+  display: inline-block;
+  color: #4a5568;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  direction: ltr;
+}
+
+.dynamic-table__chips {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: 6px;
+  max-width: 280px;
+}
+
+.dynamic-table__chip {
+  display: inline-flex;
+  align-items: center;
+  max-width: 120px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #edf2f7;
+  color: #0b2240;
+  font-size: 12px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dynamic-table__chip--more {
+  background: #e0f2fe;
+  color: #0369a1;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.dynamic-table__actions-cell {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: 6px;
+  margin-inline: auto;
+  white-space: nowrap;
+}
+
+/* Responsive RTL Mobile Layout */
+@media (max-width: 900px) {
+  .dynamic-table .table-toolbar__info .app-search {
+    width: 100%;
+    flex: 1 1 260px;
+  }
+}
+
+@media (max-width: 650px) {
+  .dynamic-table .table-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .dynamic-table .table-toolbar__info {
+    flex: 1 1 auto;
+    width: 100%;
+  }
+
+  .dynamic-table .table-toolbar__info .app-search {
+    width: 100%;
+  }
+
+  .dynamic-table__toolbar-btn,
+  .dynamic-table__export-menu {
+    flex: 1 1 0;
+  }
+
+  .dynamic-table__export-menu .dynamic-table__toolbar-btn {
+    width: 100%;
+  }
+
+  .dynamic-table__export-dropdown {
+    inset-inline-start: 0;
+    inset-inline-end: 0;
+    min-width: 0;
+  }
+
+  .dynamic-table .table-toolbar__actions,
+  .dynamic-table .table-toolbar__actions .app-button {
+    width: 100%;
+  }
+}
