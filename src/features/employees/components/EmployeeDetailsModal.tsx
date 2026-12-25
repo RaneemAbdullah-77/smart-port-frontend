@@ -43,46 +43,74 @@ export default function EmployeeDetailsModal({
   }
 
   const departmentLabel = employee
-    ? (resolveOptionLabel('department', employee.department, filtersMeta) ??
-      employee.department ??
-      '—')
+    ? resolveOptionLabel(
+        'departmentId',
+        employee.departmentId,
+        filtersMeta,
+      ) ?? (employee.departmentId != null
+        ? `ID: ${employee.departmentId}`
+        : '—')
     : '—'
+
   const jobTitleLabel = employee
-    ? (resolveOptionLabel('jobTitle', employee.jobTitle, filtersMeta) ??
-      employee.jobTitle ??
-      '—')
+    ? resolveOptionLabel(
+        'jobTitleId',
+        employee.jobTitleId,
+        filtersMeta,
+      ) ?? (employee.jobTitleId != null
+        ? `ID: ${employee.jobTitleId}`
+        : '—')
     : '—'
+
   const shiftLabel = employee
-    ? (resolveOptionLabel('shift', employee.shift, filtersMeta) ??
-      employee.shift ??
-      null)
+    ? resolveOptionLabel(
+        'shiftId',
+        employee.shiftId,
+        filtersMeta,
+      ) ?? null
     : null
+
   const employeeStatusLabel = employee
     ? resolveOptionLabel(
-        'employeeStatus',
-        employee.employeeStatus,
+        'employeeStatusId',
+        employee.employeeStatusId,
         filtersMeta,
       )
     : null
+
   const accountStatusLabel = employee
-    ? resolveOptionLabel('accountStatus', employee.accountStatus, filtersMeta)
+    ? resolveOptionLabel(
+        'accountStatus',
+        employee.accountStatus,
+        filtersMeta,
+      )
     : null
 
   const employeeStatusMeta = getStatusVisualMeta(
-    employee?.employeeStatus,
+    employee?.employeeStatusId != null
+      ? String(employee.employeeStatusId)
+      : null,
     employeeStatusLabel,
   )
+
   const accountStatusMeta = getStatusVisualMeta(
-    employee?.accountStatus,
+    employee?.accountStatus ?? null,
     accountStatusLabel,
   )
 
-  const initials = getEmployeeInitials(employee?.firstName, employee?.lastName)
-  const avatarTone = getAvatarToneFromSeed(
-    employee?.department ?? employee?.userId,
+  const initials = getEmployeeInitials(
+    employee?.firstName,
+    employee?.lastName,
   )
-  const deptGlyph = getGlyphForDepartmentCode(employee?.department)
-  const shiftTone = getShiftBadgeTone(employee?.shift)
+
+  const avatarTone = getAvatarToneFromSeed(
+    String(employee?.departmentId ?? employee?.userId ?? ''),
+  )
+
+  // Backend returns departmentId, not departmentCode.
+  const deptGlyph = getGlyphForDepartmentCode(null)
+
+  const shiftTone = getShiftBadgeTone(shiftLabel ?? '')
 
   return (
     <Modal

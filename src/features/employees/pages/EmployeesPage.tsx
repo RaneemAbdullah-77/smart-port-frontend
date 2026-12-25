@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
+
 import { Button, StatusBadge } from '../../../components/common'
 import {
   DynamicDataTable,
@@ -242,18 +243,18 @@ export default function EmployeesPage() {
     [listData?.filters],
   )
 
-  const employeeStatusOptions = useMemo(
-    () => getFilterOptions(filtersMeta, 'employeeStatus'),
-    [filtersMeta],
-  )
+const employeeStatusOptions = useMemo(
+  () => getFilterOptions(filtersMeta, 'employeeStatusId'),
+  [filtersMeta],
+)
 
-  const shiftOptions = useMemo(
-    () => getFilterOptions(filtersMeta, 'shift'),
-    [filtersMeta],
-  )
+const shiftOptions = useMemo(
+  () => getFilterOptions(filtersMeta, 'shiftId'),
+  [filtersMeta],
+)
 
-  const activeEmployeeStatusFilter = query.filters.employeeStatus ?? ''
-  const activeShiftFilter = query.filters.shift ?? ''
+const activeEmployeeStatusFilter = query.filters.employeeStatusId ?? ''
+const activeShiftFilter = query.filters.shiftId ?? ''
 
   const hasActiveQueryFilters = useMemo(() => {
     if (query.search.trim().length > 0) {
@@ -265,10 +266,10 @@ export default function EmployeesPage() {
   const handleQuickStatusFilter = (statusCode: string) => {
     handleQueryChange((prev) => {
       const nextFilters = { ...prev.filters }
-      if (!statusCode || prev.filters.employeeStatus === statusCode) {
-        delete nextFilters.employeeStatus
+      if (!statusCode || prev.filters.employeeStatusId === statusCode) {
+        delete nextFilters.employeeStatusId
       } else {
-        nextFilters.employeeStatus = statusCode
+        nextFilters.employeeStatusId = statusCode
       }
 
       return {
@@ -282,10 +283,10 @@ export default function EmployeesPage() {
   const handleQuickShiftFilter = (shiftCode: string) => {
     handleQueryChange((prev) => {
       const nextFilters = { ...prev.filters }
-      if (!shiftCode || prev.filters.shift === shiftCode) {
-        delete nextFilters.shift
+      if (!shiftCode || prev.filters.shiftId === shiftCode) {
+        delete nextFilters.shiftId
       } else {
-        nextFilters.shift = shiftCode
+        nextFilters.shiftId = shiftCode
       }
 
       return {
@@ -561,8 +562,13 @@ export default function EmployeesPage() {
         case 'firstName': {
           const raw = rawEmployeesById.get(row.userId) ?? row
           const initials = getEmployeeInitials(raw.firstName, raw.lastName)
-          const tone = getAvatarToneFromSeed(raw.department ?? raw.userId)
-          const glyph = getGlyphForDepartmentCode(raw.department)
+          const tone = getAvatarToneFromSeed(
+          String(raw.departmentId ?? raw.userId),
+                                                )
+
+          // الـ Backend بيرجع departmentId وليس department code.
+          // نستخدم الشكل الافتراضي للأيقونة بدل تخمين كود القسم.
+          const glyph = getGlyphForDepartmentCode(null)
           const fullName = `${raw.firstName || ''} ${raw.lastName || ''}`.trim()
           const text =
             fullName ||
@@ -652,7 +658,56 @@ export default function EmployeesPage() {
             </span>
           )
         }
+                 case 'departmentId': {
+          const raw = rawEmployeesById.get(row.userId) ?? row
+          return (
+            <span>
+              {raw.departmentNameAr || '—'}
+            </span>
+          )
+        }
 
+        case 'jobTitleId': {
+          const raw = rawEmployeesById.get(row.userId) ?? row
+          return (
+            <span>
+              {raw.jobTitleNameAr || '—'}
+            </span>
+          )
+        }
+
+        case 'shiftId': {
+          const raw = rawEmployeesById.get(row.userId) ?? row
+          if (!raw.shiftNameAr) return <span>—</span>
+
+          const tone = getShiftBadgeTone(raw.shiftNameAr)
+          return (
+            <span className={`emp-shift-badge emp-shift-badge--${tone}`}>
+              {raw.shiftNameAr}
+            </span>
+          )
+        }
+
+        case 'employeeStatusId': {
+          const raw = rawEmployeesById.get(row.userId) ?? row
+          if (!raw.employeeStatusNameAr) return <span>—</span>
+
+          const meta = getStatusVisualMeta(
+  String(raw.employeeStatusId ?? ''),
+  raw.employeeStatusNameAr,
+)
+
+          return (
+            <span
+              className={`emp-status-wrap emp-status-wrap--${meta.toneClass}`}
+            >
+              <StatusBadge
+                status={meta.badgeStatus}
+                label={raw.employeeStatusNameAr}
+              />
+            </span>
+          )
+        }
         default:
           return undefined
       }
@@ -813,103 +868,6 @@ export default function EmployeesPage() {
           >
             ×
           </button>
-        </div>
-      )}
-
-      {(employeeStatusOptions.length > 0 || shiftOptions.length > 0) && (
-        <div className="employees-subbar">
-          <div className="employees-quick-filters">
-            {employeeStatusOptions.length > 0 && (
-              <div
-                className="employees-status-chips"
-                role="group"
-                aria-label="تصفية سريعة حسب الحالة الوظيفية"
-              >
-                <button
-                  type="button"
-                  className={`employees-status-chip ${
-                    !activeEmployeeStatusFilter
-                      ? 'employees-status-chip--active'
-                      : ''
-                  }`}
-                  aria-pressed={!activeEmployeeStatusFilter}
-                  onClick={() => handleQuickStatusFilter('')}
-                >
-                  <span>الكل</span>
-                </button>
-
-                {employeeStatusOptions.map((option) => {
-                  const isActive = activeEmployeeStatusFilter === option.value
-                  const meta = getStatusVisualMeta(option.value, option.label)
-                  return (
-                    <button
-                      key={option.value}
-                      type="button"
-                      className={`employees-status-chip ${
-                        isActive ? 'employees-status-chip--active' : ''
-                      }`}
-                      aria-pressed={isActive}
-                      onClick={() => handleQuickStatusFilter(option.value)}
-                    >
-                      <span
-                        className={`employees-status-chip__dot employees-status-chip__dot--${meta.toneClass}`}
-                        aria-hidden="true"
-                      />
-                      <span>{option.label}</span>
-                    </button>
-                  )
-                })}
-              </div>
-            )}
-
-            {employeeStatusOptions.length > 0 && shiftOptions.length > 0 && (
-              <span
-                className="employees-quick-filters__divider"
-                aria-hidden="true"
-              />
-            )}
-
-            {shiftOptions.length > 0 && (
-              <div
-                className="employees-status-chips"
-                role="group"
-                aria-label="تصفية سريعة حسب الوردية"
-              >
-                <button
-                  type="button"
-                  className={`employees-status-chip ${
-                    !activeShiftFilter ? 'employees-status-chip--active' : ''
-                  }`}
-                  aria-pressed={!activeShiftFilter}
-                  onClick={() => handleQuickShiftFilter('')}
-                >
-                  <span>كل الورديات</span>
-                </button>
-
-                {shiftOptions.map((option) => {
-                  const isActive = activeShiftFilter === option.value
-                  const shiftTone = getShiftBadgeTone(option.value)
-                  return (
-                    <button
-                      key={option.value}
-                      type="button"
-                      className={`employees-status-chip ${
-                        isActive ? 'employees-status-chip--active' : ''
-                      }`}
-                      aria-pressed={isActive}
-                      onClick={() => handleQuickShiftFilter(option.value)}
-                    >
-                      <span
-                        className={`employees-status-chip__dot employees-status-chip__dot--shift-${shiftTone}`}
-                        aria-hidden="true"
-                      />
-                      <span>{option.label}</span>
-                    </button>
-                  )
-                })}
-              </div>
-            )}
-          </div>
         </div>
       )}
 

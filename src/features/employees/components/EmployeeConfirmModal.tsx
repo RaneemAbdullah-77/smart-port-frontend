@@ -33,9 +33,10 @@ export default function EmployeeConfirmModal({
   const displayName = getEmployeeDisplayName(employee)
   const initials = getEmployeeInitials(employee.firstName, employee.lastName)
   const avatarTone = getAvatarToneFromSeed(
-    employee.department ?? employee.userId,
+    String(employee.departmentId ?? employee.userId),
   )
-  const deptGlyph = getGlyphForDepartmentCode(employee.department)
+  // Backend returns departmentId, not departmentCode.
+  const deptGlyph = getGlyphForDepartmentCode(null)
 
   return (
     <Modal

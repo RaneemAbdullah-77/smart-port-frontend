@@ -103,7 +103,7 @@ export function getGlyphForDepartmentCode(
 export function getShiftBadgeTone(
   shiftCode?: string | null,
 ): 'morning' | 'evening' | 'night' | 'neutral' {
-  const value = (shiftCode ?? '').trim().toUpperCase()
+  const value = String(shiftCode ?? '').trim().toUpperCase()
   if (value.includes('MORNING') || value.includes('DAY') || value.includes('صباح')) {
     return 'morning'
   }
@@ -113,6 +113,9 @@ export function getShiftBadgeTone(
   if (value.includes('NIGHT') || value.includes('ليل')) {
     return 'night'
   }
+  if (value.includes('ROTATIONAL') || value.includes('متغير')) {
+    return 'neutral'
+  }
   return 'neutral'
 }
 
@@ -120,8 +123,24 @@ export function getStatusVisualMeta(
   rawStatus?: string | null,
   resolvedLabel?: string | null,
 ): { badgeStatus: StatusType; toneClass: string; label: string } {
-  const normalized = (rawStatus ?? '').trim().toUpperCase()
-  const label = (resolvedLabel ?? rawStatus ?? '').trim() || '—'
+  const normalized = String(rawStatus ?? '').trim().toUpperCase()
+  const label = String(resolvedLabel ?? rawStatus ?? '').trim() || '—'
+
+  if (normalized.includes('على رأس العمل')) {
+    return { badgeStatus: 'active', toneClass: 'active', label }
+  }
+
+  if (normalized.includes('فترة اختبار')) {
+    return { badgeStatus: 'pending', toneClass: 'pending', label }
+  }
+
+  if (normalized.includes('إجازة')) {
+    return { badgeStatus: 'pending', toneClass: 'on-leave', label }
+  }
+
+  if (normalized.includes('مستقيل') || normalized.includes('انتهت خدمته')) {
+    return { badgeStatus: 'inactive', toneClass: 'inactive', label }
+  }
 
   if (normalized === 'ACTIVE' || normalized === 'ENABLED' || normalized === 'AVAILABLE') {
     return { badgeStatus: 'active', toneClass: 'active', label }

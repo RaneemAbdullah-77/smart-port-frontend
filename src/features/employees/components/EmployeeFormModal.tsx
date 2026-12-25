@@ -54,10 +54,10 @@ interface EditFormValues {
   firstName: string
   lastName: string
   employeeNumber: string
-  department: string
-  jobTitle: string
-  shift: string
-  employeeStatus: string
+  departmentId: string
+  jobTitleId: string
+  shiftId: string
+  employeeStatusId: string
   phone: string
   alternatePhone: string
   joiningDate: string
@@ -69,15 +69,14 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const DATE_YMD_PATTERN = /^\d{4}-\d{2}-\d{2}$/
 const PHONE_PATTERN = /^[+\d][\d\s()-]{6,20}$/
 
+
 function buildSelectOptionsWithCurrent(
   filtersMeta: FilterMeta[],
   field: string,
   currentValue: string,
+  currentLabel?: string | null,
 ): SelectOption[] {
   const dynamicOptions = getFilterOptions(filtersMeta, field)
-  if (dynamicOptions.length === 0) {
-    return []
-  }
 
   const mapped: SelectOption[] = dynamicOptions.map((option) => ({
     value: option.value,
@@ -85,13 +84,14 @@ function buildSelectOptionsWithCurrent(
   }))
 
   const trimmedCurrent = currentValue.trim()
+
   if (
     trimmedCurrent &&
-    !mapped.some((option) => option.value === trimmedCurrent)
+    !mapped.some((option) => String(option.value) === trimmedCurrent)
   ) {
     mapped.unshift({
       value: trimmedCurrent,
-      label: trimmedCurrent,
+      label: currentLabel?.trim() || 'القيمة الحالية',
     })
   }
 
@@ -109,6 +109,7 @@ type DynamicLookupFieldProps = {
   onChange: (value: string) => void
 }
 
+
 function DynamicLookupField({
   name,
   label,
@@ -119,33 +120,22 @@ function DynamicLookupField({
   disabled,
   onChange,
 }: DynamicLookupFieldProps) {
-  if (options.length > 0) {
-    return (
-      <Select
-        name={name}
-        label={label}
-        placeholder={placeholder}
-        options={options}
-        value={value}
-        onChange={(event) => onChange(event.target.value)}
-        error={error}
-        disabled={disabled}
-      />
-    )
-  }
-
   return (
-    <Input
+    <Select
       name={name}
       label={label}
-      placeholder={placeholder}
-      value={value}
+      placeholder={
+        options.length > 0 ? placeholder : 'الخيارات غير متاحة، أعد تحميل البيانات'
+      }
+      options={options}
+      value={options.length > 0 ? value : ''}
       onChange={(event) => onChange(event.target.value)}
       error={error}
-      disabled={disabled}
+      disabled={disabled || options.length === 0}
     />
   )
 }
+
 
 type InviteFormBodyProps = {
   submitting: boolean
@@ -438,10 +428,10 @@ function getInitialEditValues(employee: EmployeeRecord): EditFormValues {
     firstName: employee.firstName ?? '',
     lastName: employee.lastName ?? '',
     employeeNumber: employee.employeeNumber ?? '',
-    department: employee.department ?? '',
-    jobTitle: employee.jobTitle ?? '',
-    shift: employee.shift ?? '',
-    employeeStatus: employee.employeeStatus ?? '',
+    departmentId: String(employee.departmentId ?? ''),
+    jobTitleId: String(employee.jobTitleId ?? ''),
+    shiftId: String(employee.shiftId ?? ''),
+    employeeStatusId: String(employee.employeeStatusId ?? ''),
     phone: employee.phone ?? '',
     alternatePhone: employee.alternatePhone ?? '',
     joiningDate: toDateInputValue(employee.joiningDate),
@@ -471,35 +461,48 @@ function EditFormBody({
   const [errors, setErrors] = useState<EditFormErrors>({})
 
   const departmentOptions = useMemo(
-    () =>
-      buildSelectOptionsWithCurrent(
-        filtersMeta,
-        'department',
-        values.department,
-      ),
-    [filtersMeta, values.department],
-  )
+  () =>
+    buildSelectOptionsWithCurrent(
+      filtersMeta,
+      'departmentId',
+      values.departmentId,
+      employee.departmentNameAr,
+    ),
+  [filtersMeta, values.departmentId, employee.departmentNameAr],
+)
 
-  const jobTitleOptions = useMemo(
-    () =>
-      buildSelectOptionsWithCurrent(filtersMeta, 'jobTitle', values.jobTitle),
-    [filtersMeta, values.jobTitle],
-  )
+const jobTitleOptions = useMemo(
+  () =>
+    buildSelectOptionsWithCurrent(
+      filtersMeta,
+      'jobTitleId',
+      values.jobTitleId,
+      employee.jobTitleNameAr,
+    ),
+  [filtersMeta, values.jobTitleId, employee.jobTitleNameAr],
+)
 
-  const shiftOptions = useMemo(
-    () => buildSelectOptionsWithCurrent(filtersMeta, 'shift', values.shift),
-    [filtersMeta, values.shift],
-  )
+const shiftOptions = useMemo(
+  () =>
+    buildSelectOptionsWithCurrent(
+      filtersMeta,
+      'shiftId',
+      values.shiftId,
+      employee.shiftNameAr,
+    ),
+  [filtersMeta, values.shiftId, employee.shiftNameAr],
+)
 
-  const employeeStatusOptions = useMemo(
-    () =>
-      buildSelectOptionsWithCurrent(
-        filtersMeta,
-        'employeeStatus',
-        values.employeeStatus,
-      ),
-    [filtersMeta, values.employeeStatus],
-  )
+const employeeStatusOptions = useMemo(
+  () =>
+    buildSelectOptionsWithCurrent(
+      filtersMeta,
+      'employeeStatusId',
+      values.employeeStatusId,
+      employee.employeeStatusNameAr,
+    ),
+  [filtersMeta, values.employeeStatusId, employee.employeeStatusNameAr],
+)
 
   const accountStatusLabel = resolveOptionLabel(
     'accountStatus',
@@ -570,10 +573,10 @@ function EditFormBody({
       firstName: values.firstName.trim(),
       lastName: values.lastName.trim(),
       employeeNumber: values.employeeNumber.trim(),
-      department: values.department.trim(),
-      jobTitle: values.jobTitle.trim(),
-      shift: values.shift.trim(),
-      employeeStatus: values.employeeStatus.trim(),
+      departmentId: values.departmentId.trim() ? Number(values.departmentId) : null,
+      jobTitleId: values.jobTitleId.trim() ? Number(values.jobTitleId) : null,
+      shiftId: values.shiftId.trim() ? Number(values.shiftId) : null,
+      employeeStatusId: values.employeeStatusId.trim() ? Number(values.employeeStatusId) : null,
       phone: values.phone.trim(),
       alternatePhone: values.alternatePhone.trim(),
       joiningDate: values.joiningDate.trim(),
@@ -679,44 +682,44 @@ function EditFormBody({
             name="edit-department"
             label="القسم"
             placeholder="اختر القسم"
-            value={values.department}
+            value={values.departmentId}
             options={departmentOptions}
-            error={errors.department}
+            error={errors.departmentId}
             disabled={submitting}
-            onChange={(nextValue) => updateField('department', nextValue)}
+            onChange={(nextValue) => updateField('departmentId', nextValue)}
           />
 
           <DynamicLookupField
             name="edit-job-title"
             label="المسمى الوظيفي"
             placeholder="اختر المسمى الوظيفي"
-            value={values.jobTitle}
+            value={values.jobTitleId}
             options={jobTitleOptions}
-            error={errors.jobTitle}
+            error={errors.jobTitleId}
             disabled={submitting}
-            onChange={(nextValue) => updateField('jobTitle', nextValue)}
+            onChange={(nextValue) => updateField('jobTitleId', nextValue)}
           />
 
           <DynamicLookupField
             name="edit-shift"
             label="الوردية"
             placeholder="اختر الوردية"
-            value={values.shift}
+            value={values.shiftId}
             options={shiftOptions}
-            error={errors.shift}
+            error={errors.shiftId}
             disabled={submitting}
-            onChange={(nextValue) => updateField('shift', nextValue)}
+            onChange={(nextValue) => updateField('shiftId', nextValue)}
           />
 
           <DynamicLookupField
             name="edit-employee-status"
             label="الحالة الوظيفية"
             placeholder="اختر الحالة الوظيفية"
-            value={values.employeeStatus}
+            value={values.employeeStatusId}
             options={employeeStatusOptions}
-            error={errors.employeeStatus}
+            error={errors.employeeStatusId}
             disabled={submitting}
-            onChange={(nextValue) => updateField('employeeStatus', nextValue)}
+            onChange={(nextValue) => updateField('employeeStatusId', nextValue)}
           />
 
           <Input
